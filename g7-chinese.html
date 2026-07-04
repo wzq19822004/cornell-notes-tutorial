@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>七年级语文 · 康奈尔笔记全册 | 人大附中版</title>
+<style>
+  :root{--bg:#FFF8F0;--card:#FFF;--text:#2D3436;--text2:#636E72;--border:#E8E0D8;--coral:#FF6B6B;--teal:#4ECDC4;--yellow:#FFE66D;--purple:#A78BFA;--green:#6BCB77;--blue:#4D96FF}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+  .container{max-width:980px;margin:0 auto;padding:14px}
+  .hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:36px 20px 30px;text-align:center;border-radius:0 0 30px 30px;margin-bottom:18px}
+  .hero h1{font-size:30px;color:#fff;font-weight:800}
+  .hero .sub{font-size:15px;color:rgba(255,255,255,0.8);margin-top:4px}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,0.15);padding:3px 12px;border-radius:14px;margin:6px 3px;font-size:11px;color:#fff}
+  .nav-sticky{position:sticky;top:6px;z-index:50;display:flex;gap:3px;margin-bottom:12px;flex-wrap:wrap;background:#fff;border-radius:12px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+  .nav-btn{padding:5px 10px;border-radius:8px;cursor:pointer;font-weight:600;font-size:11px;border:none;background:transparent;color:var(--text2);font-family:inherit;transition:all .2s;white-space:nowrap}
+  .nav-btn:hover{background:#f0f0f0}.nav-btn.active{background:var(--coral);color:#fff}
+  .sem-title{font-size:20px;font-weight:800;margin:22px 0 10px;padding:6px 12px;border-left:4px solid var(--coral);background:#fff;border-radius:0 8px 8px 0}
+  .unit-title{font-size:14px;font-weight:700;color:var(--blue);margin:16px 0 6px;padding:3px 8px}
+  .lesson-card{background:#fff;border-radius:12px;margin-bottom:8px;border:2px solid var(--border);overflow:hidden;transition:all .2s}
+  .lesson-card:hover{border-color:#ccc}
+  .lesson-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer;user-select:none}
+  .lesson-header:hover{background:#fafafa}
+  .ltitle{font-weight:700;font-size:14px}.lmeta{font-size:11px;color:var(--text2);margin-left:6px}
+  .larrow{font-size:11px;transition:transform .3s;color:var(--text2)}
+  .lesson-body{display:none;padding:0 14px 14px;border-top:1px solid var(--border)}
+  .lesson-body.open{display:block}
+  .cor-box{border:2px solid #ddd;border-radius:10px;display:grid;grid-template-columns:1fr 3fr;overflow:hidden;margin:8px 0;font-size:13px;line-height:1.6}
+  .cor-cue{padding:10px;background:rgba(78,205,196,0.06);border-right:2px dashed #4ECDC4}
+  .cor-note{padding:10px;background:rgba(77,150,255,0.03)}
+  .cor-sum{padding:10px;background:rgba(167,139,250,0.06);border-top:2px dashed #A78BFA;grid-column:1/-1}
+  .ci{font-weight:600;color:#0D7377;margin-bottom:5px;font-size:12px}
+  .nl{margin-bottom:3px;font-size:12px}.bull{color:#4D96FF}
+  .cor-sum strong{color:#7C3AED}
+  .rdfz-tag{display:inline-block;background:rgba(255,107,107,0.12);color:#D63031;padding:1px 7px;border-radius:7px;font-size:10px;font-weight:700;margin-left:6px;vertical-align:middle}
+  .text-block{font-size:13px;line-height:1.9;max-height:320px;overflow-y:auto;padding:8px;background:#fafafa;border-radius:8px;border:1px solid var(--border);white-space:pre-wrap}
+  .video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin:6px 0}
+  .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:8px}
+  .stats{text-align:center;padding:20px;font-size:13px;color:var(--text2)}
+  .rd-note{font-size:12px;color:#D63031;margin-top:6px}
+  @media(max-width:700px){.cor-box{grid-template-columns:1fr}.cor-cue{border-right:none;border-bottom:2px dashed #4ECDC4}}
+</style></head>
+<body>
+<div class="hero">
+  <h1>📚 七年级语文 · 康奈尔笔记全册</h1>
+  <div class="sub">人教版部编版 · 人大附中分校适用 · 课文+视频+笔记示范</div>
+  <div><span class="badge">共46篇课文</span><span class="badge">🎬 2个视频</span><span class="badge">🏫 28个RDFZ考点</span></div>
+</div>
+<div class="container">
+<div class="nav-sticky"><button class="nav-btn active" onclick="document.getElementById('sem-七上').scrollIntoView({behavior:'smooth'})">📗 七上</button> <button class="nav-btn" onclick="document.getElementById('card-7a01').scrollIntoView({behavior:'smooth',block:'center'})">春</button> <button class="nav-btn" onclick="document.getElementById('card-7a02').scrollIntoView({behavior:'smooth',block:'center'})">济南的冬天</button> <button class="nav-btn" onclick="document.getElementById('card-7a04').scrollIntoView({behavior:'smooth',block:'center'})">古代诗歌四首</button> <button class="nav-btn" onclick="document.getElementById('card-7a05').scrollIntoView({behavior:'smooth',block:'center'})">秋天的怀念</button> <button class="nav-btn" onclick="document.getElementById('card-7a06').scrollIntoView({behavior:'smooth',block:'center'})">散步</button> <button class="nav-btn" onclick="document.getElementById('card-7a07').scrollIntoView({behavior:'smooth',block:'center'})">散文诗二首</button> <button class="nav-btn" onclick="document.getElementById('card-7a08').scrollIntoView({behavior:'smooth',block:'center'})">《世说新语》</button> <button class="nav-btn" onclick="document.getElementById('card-7a09').scrollIntoView({behavior:'smooth',block:'center'})">从百草园到三</button> <button class="nav-btn" onclick="document.getElementById('card-7a10').scrollIntoView({behavior:'smooth',block:'center'})">再塑生命的人</button> <button class="nav-btn" onclick="document.getElementById('card-7a11').scrollIntoView({behavior:'smooth',block:'center'})">纪念白求恩</button> <button class="nav-btn" onclick="document.getElementById('card-7a12').scrollIntoView({behavior:'smooth',block:'center'})">植树的牧羊人</button> <button class="nav-btn" onclick="document.getElementById('card-7a14').scrollIntoView({behavior:'smooth',block:'center'})">诫子书</button> <button class="nav-btn" onclick="document.getElementById('card-7a15').scrollIntoView({behavior:'smooth',block:'center'})">猫</button> <button class="nav-btn" onclick="document.getElementById('card-7a17').scrollIntoView({behavior:'smooth',block:'center'})">狼</button> <button class="nav-btn" onclick="document.getElementById('card-7a18').scrollIntoView({behavior:'smooth',block:'center'})">皇帝的新装</button> <button class="nav-btn" onclick="document.getElementById('card-7a19').scrollIntoView({behavior:'smooth',block:'center'})">天上的街市</button> <button class="nav-btn" onclick="document.getElementById('card-7a22').scrollIntoView({behavior:'smooth',block:'center'})">《论语》十二</button> <button class="nav-btn active" onclick="document.getElementById('sem-七下').scrollIntoView({behavior:'smooth'})">📗 七下</button> <button class="nav-btn" onclick="document.getElementById('card-7b01').scrollIntoView({behavior:'smooth',block:'center'})">邓稼先</button> <button class="nav-btn" onclick="document.getElementById('card-7b02').scrollIntoView({behavior:'smooth',block:'center'})">说和做</button> <button class="nav-btn" onclick="document.getElementById('card-7b04').scrollIntoView({behavior:'smooth',block:'center'})">孙权劝学</button> <button class="nav-btn" onclick="document.getElementById('card-7b05').scrollIntoView({behavior:'smooth',block:'center'})">黄河颂</button> <button class="nav-btn" onclick="document.getElementById('card-7b09').scrollIntoView({behavior:'smooth',block:'center'})">木兰诗</button> <button class="nav-btn" onclick="document.getElementById('card-7b10').scrollIntoView({behavior:'smooth',block:'center'})">阿长与《山海</button> <button class="nav-btn" onclick="document.getElementById('card-7b11').scrollIntoView({behavior:'smooth',block:'center'})">老王</button> <button class="nav-btn" onclick="document.getElementById('card-7b13').scrollIntoView({behavior:'smooth',block:'center'})">卖油翁</button> <button class="nav-btn" onclick="document.getElementById('card-7b15').scrollIntoView({behavior:'smooth',block:'center'})">驿路梨花</button> <button class="nav-btn" onclick="document.getElementById('card-7b17').scrollIntoView({behavior:'smooth',block:'center'})">短文两篇</button> <button class="nav-btn" onclick="document.getElementById('card-7b18').scrollIntoView({behavior:'smooth',block:'center'})">紫藤萝瀑布</button> <button class="nav-btn" onclick="document.getElementById('card-7b20').scrollIntoView({behavior:'smooth',block:'center'})">外国诗二首</button> <button class="nav-btn" onclick="document.getElementById('card-7b21').scrollIntoView({behavior:'smooth',block:'center'})">伟大的悲剧</button> <button class="nav-btn" onclick="document.getElementById('card-7b22').scrollIntoView({behavior:'smooth',block:'center'})">太空一日</button> <button class="nav-btn" onclick="document.getElementById('card-7b23').scrollIntoView({behavior:'smooth',block:'center'})">带上她的眼睛</button> <button class="nav-btn" onclick="document.getElementById('card-7b24').scrollIntoView({behavior:'smooth',block:'center'})">河中石兽</button> <button class="nav-btn" onclick="document.getElementById('card-7a03').scrollIntoView({behavior:'smooth',block:'center'})">雨的四季</button> <button class="nav-btn" onclick="document.getElementById('card-7a13').scrollIntoView({behavior:'smooth',block:'center'})">走一步，再走</button> <button class="nav-btn" onclick="document.getElementById('card-7a16').scrollIntoView({behavior:'smooth',block:'center'})">动物笑谈</button> <button class="nav-btn" onclick="document.getElementById('card-7a20').scrollIntoView({behavior:'smooth',block:'center'})">女娲造人</button> <button class="nav-btn" onclick="document.getElementById('card-7a21').scrollIntoView({behavior:'smooth',block:'center'})">寓言四则</button> <button class="nav-btn" onclick="document.getElementById('card-7b03').scrollIntoView({behavior:'smooth',block:'center'})">回忆鲁迅先生</button> <button class="nav-btn" onclick="document.getElementById('card-7b06').scrollIntoView({behavior:'smooth',block:'center'})">老山界</button> <button class="nav-btn" onclick="document.getElementById('card-7b07').scrollIntoView({behavior:'smooth',block:'center'})">谁是最可爱的</button> <button class="nav-btn" onclick="document.getElementById('card-7b08').scrollIntoView({behavior:'smooth',block:'center'})">土地的誓言</button> <button class="nav-btn" onclick="document.getElementById('card-7b12').scrollIntoView({behavior:'smooth',block:'center'})">台阶</button> <button class="nav-btn" onclick="document.getElementById('card-7b14').scrollIntoView({behavior:'smooth',block:'center'})">叶圣陶先生二</button> <button class="nav-btn" onclick="document.getElementById('card-7b16').scrollIntoView({behavior:'smooth',block:'center'})">最苦与最乐</button> <button class="nav-btn" onclick="document.getElementById('card-7b19').scrollIntoView({behavior:'smooth',block:'center'})">一棵小桃树</button></div>
+<div class="sem-title" id="sem-七上">七上</div><div class="unit-title">📂 第一单元 · 四季美景</div><div class="lesson-card" id="card-7a01">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 春</span><span class="lmeta">— 朱自清 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">盼望着，盼望着，东风来了，春天的脚步近了……
+
+桃树、杏树、梨树，你不让我，我不让你，都开满了花赶趟儿。红的像火，粉的像霞，白的像雪。
+
+春天像刚落地的娃娃，从头到脚都是新的，它生长着。春天像小姑娘，花枝招展的，笑着，走着。春天像健壮的青年，有铁一般的胳膊和腰脚，领着我们上前去。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ常考：春草图/春雨图的修辞分析，结尾三段比喻的层次</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 文章结构？</div><div class="ci">❓ 写了春天的哪些景物？</div><div class="ci">❓ 修辞手法？</div><div class="ci">❓ 结尾三个比喻的含义？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 盼春(1段)→绘春(2-7段)→赞春(8-10段)</div><div class="nl"><span class="bull">▸</span> 春草图、春花图、春风图、春雨图、迎春图</div><div class="nl"><span class="bull">▸</span> 比喻：像牛毛/花针/细丝；拟人：桃杏梨树“你不让我”</div><div class="nl"><span class="bull">▸</span> 娃娃→新；小姑娘→美；青年→力——生命成长三部曲</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《春》以盼春-绘春-赞春的结构，用生动的比喻和拟人描绘了春天的五幅画面，表达了作者对春天的热爱和对生命的赞美。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a02">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 济南的冬天</span><span class="lmeta">— 老舍 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">对于一个在北平住惯的人，像我，冬天要是不刮风，便觉得是奇迹；济南的冬天是没有风声的。
+
+最妙的是下点小雪呀。看吧，山上的矮松越发的青黑，树尖上顶着一髻儿白花……那水呢，不但不结冰，倒反在绿萍上冒着点热气……</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>注意：对比+拟人是本文主要手法</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 济南冬天的特点？</div><div class="ci">❓ 写了哪些景物？</div><div class="ci">❓ 对比手法怎么用？</div><div class="ci">❓ 语言风格？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 特点：温晴（温暖+晴朗）、无风、有阳光</div><div class="nl"><span class="bull">▸</span> 山(小雪后的秀气)→水(不结冰、冒热气)→天(响晴)</div><div class="nl"><span class="bull">▸</span> 对比：北平多风 vs 济南无风；伦敦少日光 vs 济南响晴</div><div class="nl"><span class="bull">▸</span> 口语化、亲切自然，“吧”“呢”“呀”等语气词</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《济南的冬天》抓住济南“温晴”的特点，用对比手法和亲切的语言，描绘了济南冬天山水的独特之美，表达了老舍对济南的深厚感情。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a04">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🎵 古代诗歌四首</span><span class="lmeta">— 曹操/李白/王湾/马致远 · 诗歌</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">【观沧海】东临碣石，以观沧海。水何澹澹，山岛竦峙……日月之行，若出其中；星汉灿烂，若出其里。
+【闻王昌龄左迁龙标遥有此寄】杨花落尽子规啼，闻道龙标过五溪。我寄愁心与明月，随君直到夜郎西。
+【次北固山下】客路青山外，行舟绿水前……海日生残夜，江春入旧年。
+【天净沙·秋思】枯藤老树昏鸦，小桥流水人家，古道西风瘦马。夕阳西下，断肠人在天涯。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ要求：四首全部背诵默写。天净沙的列锦手法是重点</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 四首诗分别写了什么？</div><div class="ci">❓ 观沧海的名句？</div><div class="ci">❓ 次北固山下的哲理句？</div><div class="ci">❓ 天净沙的写法？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 观沧海：借大海的壮阔表达雄心壮志（曹操）</div><div class="nl"><span class="bull">▸</span> 闻王昌龄：杨花/子规/明月=思念关切</div><div class="nl"><span class="bull">▸</span> 次北固山下：海日生残夜，江春入旧年=新旧交替的哲理</div><div class="nl"><span class="bull">▸</span> 天净沙·秋思：九种景物并列（列锦），无一秋字却写尽秋思</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>四首古诗分别展现了曹操的豪迈、李白的深情、王湾的哲理思考和马致远的羁旅之愁。</div>
+</div>
+</div></div><div class="unit-title">📂 第二单元 · 亲情</div><div class="lesson-card" id="card-7a05">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 秋天的怀念</span><span class="lmeta">— 史铁生 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">双腿瘫痪后，我的脾气变得暴怒无常。望着望着天上北归的雁阵，我会突然把面前的玻璃砸碎……母亲就悄悄地躲出去，在我看不见的地方偷偷地听着我的动静。
+
+她出去了，就再也没回来。邻居们把她抬上车时，她还在大口大口地吐着鲜血……看着三轮车远去，也绝没有想到那竟是永远的诀别。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：标题含义、细节描写赏析、好好儿活的深层含义</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 作者背景？</div><div class="ci">❓ 母亲的形象？</div><div class="ci">❓ 好好儿活的含义？</div><div class="ci">❓ 为什么标题用秋天？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 史铁生：21岁双腿瘫痪，母亲病重却一直瞒着他</div><div class="nl"><span class="bull">▸</span> 母亲：隐忍、坚强、无私——自己肝癌晚期却全力照顾儿子</div><div class="nl"><span class="bull">▸</span> 好好儿活=母亲临终嘱托→作者最终领悟的生命感悟</div><div class="nl"><span class="bull">▸</span> 秋天=母亲去世的季节→承载着怀念与痛楚</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《秋天的怀念》以沉痛而克制的笔调，回忆了母亲在生命最后时刻对残疾儿子的呵护。好好活儿三个字从母亲嘴里说出，最终成为作者活下去的信念。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a06">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 散步</span><span class="lmeta">— 莫怀戚 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">我们在田野散步：我，我的母亲，我的妻子和儿子。
+
+后来发生了分歧：母亲要走大路，大路平顺；我的儿子要走小路，小路有意思……一霎时我感到了责任的重大。
+
+我蹲下来，背起了母亲，妻子也蹲下来，背起了儿子……好像我背上的同她背上的加起来，就是整个世界。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>重点：以小见大手法、结尾句的含义</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 文章写了一件什么事？</div><div class="ci">❓ 分歧怎么解决的？</div><div class="ci">❓ 整个世界的含义？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 一家四口在初春的田野散步</div><div class="nl"><span class="bull">▸</span> 母亲要走大路，孙子要走小路→我决定走大路（尊老）→母亲改为走小路（爱幼）</div><div class="nl"><span class="bull">▸</span> 背上加起来就是整个世界=中年人的责任：上有老下有小</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《散步》通过一次田野散步的小事，展现了中年人在尊老与爱幼之间的责任担当。整个世界的比喻道出了中华民族的传统美德。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a07">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🌸 散文诗二首</span><span class="lmeta">— 泰戈尔/冰心 · 散文诗</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">【金色花】假如我变成了一朵金色花，为了好玩，长在树的高枝上……妈妈，你会认识我吗？
+【荷叶·母亲】母亲啊！你是荷叶，我是红莲。心中的雨点来了，除了你，谁是我在无遮拦天空下的荫蔽？</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 金色花的写法？</div><div class="ci">❓ 荷叶母亲的象征？</div><div class="ci">❓ 两首的共同主题？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 金色花：孩子变成花朵→默默陪伴母亲→童真与母爱</div><div class="nl"><span class="bull">▸</span> 荷叶母亲：荷叶替红莲挡雨→母亲替我遮挡人生风雨</div><div class="nl"><span class="bull">▸</span> 共同主题：母爱——前者孩子视角，后者借物喻人</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>两首散文诗从不同角度歌颂母爱。《金色花》以童真的想象展现依恋，《荷叶·母亲》用借物喻人表达感恩。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a08">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📜 《世说新语》二则</span><span class="lmeta">— 刘义庆 · 文言文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">【咏雪】谢太傅寒雪日内集，与儿女讲论文义。俄而雪骤，公欣然曰：白雪纷纷何所似？兄子胡儿曰：撒盐空中差可拟。兄女曰：未若柳絮因风起。
+【陈太丘与友期行】陈太丘与友期行，期日中。过中不至，太丘舍去……友人惭，下车引之。元方入门不顾。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ要求：背诵全文+翻译+实词解释</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 两则故事分别讲了什么？</div><div class="ci">❓ 撒盐和柳絮哪个好？</div><div class="ci">❓ 元方是个什么样的人？</div><div class="ci">❓ 需要掌握的实词？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 咏雪：谢家儿女讨论雪花像什么→谢道韫柳絮比喻更佳</div><div class="nl"><span class="bull">▸</span> 柳絮因风起=轻盈飘逸、有诗意；撒盐=缺乏美感</div><div class="nl"><span class="bull">▸</span> 陈太丘：友人失约→元方(7岁)指出无信无礼→友人惭</div><div class="nl"><span class="bull">▸</span> 实词：期(约定)、去(离开)、委(丢下)、顾(回头看)</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>两则故事展现了魏晋儿童的聪慧。谢道韫的柳絮成为千古咏雪名喻；七岁元方据理斥责无信之友，方正令人印象深刻。</div>
+</div>
+</div></div><div class="unit-title">📂 第三单元 · 学习生活</div><div class="lesson-card" id="card-7a09">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 从百草园到三味书屋</span><span class="lmeta">— 鲁迅 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">我家的后面有一个很大的园，相传叫作百草园……其中似乎确凿只有一些野草；但那时却是我的乐园。
+
+不必说碧绿的菜畦，光滑的石井栏，高大的皂荚树，紫红的桑椹；也不必说鸣蝉在树叶里长吟……单是周围的短短的泥墙根一带，就有无限趣味。
+
+出门向东，不上半里，走过一道石桥，便是我的先生的家了。从一扇黑油的竹门进去，第三间是书房。中间挂着一块扁道：三味书屋。</div>
+<p style="margin-top:6px;font-weight:600;font-size:13px;">🎬 视频讲解</p><div class="video-wrap"><iframe src="https://player.bilibili.com/player.html?bvid=BV1A4411f7sK&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe></div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ必考：对比手法、不必说句式仿写、景物描写分析</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 文章分几部分？</div><div class="ci">❓ 百草园写了什么？</div><div class="ci">❓ 三味书屋的生活怎样？</div><div class="ci">❓ 不必说句式的作用？</div><div class="ci">❓ 中心思想？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 两部分：百草园(童年乐园)→三味书屋(书塾生活)</div><div class="nl"><span class="bull">▸</span> 百草园：菜畦、石井栏、皂荚树、鸣蝉、黄蜂、油蛉、蟋蟀等</div><div class="nl"><span class="bull">▸</span> 三味书屋：严厉先生、枯燥读书，但也有偷偷画画儿的乐趣</div><div class="nl"><span class="bull">▸</span> 不必说…也不必说…单是=从面到点，从概括到具体</div><div class="nl"><span class="bull">▸</span> 对比：自由童年 vs 封建教育束缚，表达对快乐童年的怀念</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《从百草园到三味书屋》是鲁迅回忆童年生活的散文。通过百草园与三味书屋的对比，表达了对自由快乐童年的怀念，也含蓄批评了封建教育对儿童天性的压抑。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a10">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📋 再塑生命的人</span><span class="lmeta">— 海伦·凯勒 · 记叙文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">那一天，我学会了不少字……我感觉到有无数无形的线条正穿梭在我和其他人的心灵中间。
+
+水——这个奇妙而清凉的东西从我手上流过，莎莉文老师在我的另一只手上拼写water。这个活的字唤醒了我的灵魂，给了我光明、希望、快乐和自由。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 作者是谁？</div><div class="ci">❓ 莎莉文老师的教育方法？</div><div class="ci">❓ 再塑生命的含义？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 海伦·凯勒：19个月大因病失明失聪→在莎莉文帮助下成为作家</div><div class="nl"><span class="bull">▸</span> 莎莉文：用手指在掌心拼写单词→用触觉代替听觉和视觉</div><div class="nl"><span class="bull">▸</span> 再塑=莎莉文重新塑造了海伦的生命</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《再塑生命的人》讲述了莎莉文老师用爱和智慧唤醒海伦·凯勒的故事。</div>
+</div>
+</div></div><div class="unit-title">📂 第四单元 · 人生之舟</div><div class="lesson-card" id="card-7a11">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">💬 纪念白求恩</span><span class="lmeta">— 毛泽东 · 议论文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">白求恩同志是加拿大共产党员，五十多岁了……不远万里，来到中国。
+
+我们大家要学习他毫无自私自利之心的精神……一个人能力有大小，但只要有这点精神，就是一个高尚的人，一个纯粹的人，一个有道德的人，一个脱离了低级趣味的人，一个有益于人民的人。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：论证方法分析、结尾排比的作用与背诵</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 白求恩是谁？</div><div class="ci">❓ 文章论述了哪些品质？</div><div class="ci">❓ 结尾排比的作用？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 白求恩：加拿大医生，1938年来华援助，1939年因感染殉职</div><div class="nl"><span class="bull">▸</span> 品质：国际主义精神、毫不利己专门利人、对技术精益求精</div><div class="nl"><span class="bull">▸</span> 结尾排比=五个一个…的人→层层递进，强调学习白求恩的意义</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《纪念白求恩》赞扬了白求恩的国际主义精神和毫不利己专门利人的品质。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a12">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📖 植树的牧羊人</span><span class="lmeta">— 让·乔诺 · 小说</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">这个男人告诉我们，三年来他一直这样，一个人种树。他已经种下了十万颗橡子。
+
+每当我想到这位老人，靠一个人的体力与毅力，把这片荒漠变成了绿洲，我就觉得，人的力量是多么伟大啊！</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 牧羊人做了什么？</div><div class="ci">❓ 他的品质？</div><div class="ci">❓ 荒漠变绿洲的象征？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 牧羊人：在普罗旺斯荒地独自种树35年→荒漠变森林</div><div class="nl"><span class="bull">▸</span> 品质：坚持、无私、热爱生命、默默奉献</div><div class="nl"><span class="bull">▸</span> 荒漠变绿洲=个人的坚持可以创造奇迹</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《植树的牧羊人》讲述了一个普通人将荒漠变成森林的故事，告诉我们坚持和信念可以创造奇迹。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a14">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📜 诫子书</span><span class="lmeta">— 诸葛亮 · 文言文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">夫君子之行，静以修身，俭以养德。非淡泊无以明志，非宁静无以致远。夫学须静也，才须学也，非学无以广才，非志无以成学。淫慢则不能励精，险躁则不能治性。年与时驰，意与日去，遂成枯落，多不接世，悲守穷庐，将复何及！</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ要求：全文背诵默写，名句翻译赏析</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 作者和写作对象？</div><div class="ci">❓ 核心观点？</div><div class="ci">❓ 名句有哪些？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 诸葛亮写给8岁儿子诸葛瞻的家书</div><div class="nl"><span class="bull">▸</span> 核心：静以修身、俭以养德→淡泊明志、宁静致远</div><div class="nl"><span class="bull">▸</span> 名句：非淡泊无以明志，非宁静无以致远</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《诫子书》是诸葛亮临终前写给儿子的家书。核心是静——唯有宁静淡泊才能明确志向、达成远大目标。全文76字，字字珠玑。</div>
+</div>
+</div></div><div class="unit-title">📂 第五单元 · 动物与人</div><div class="lesson-card" id="card-7a15">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📖 猫</span><span class="lmeta">— 郑振铎 · 小说</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">我家养了好几次猫，结局总是失踪或死亡。
+
+第三只猫……有一天，它因夜里冷，钻到火炉底下去，毛被烧脱好几块，更觉得难看了。
+
+我心里十分的难过，真的，我的良心受伤了，我没有判断明白，便妄下断语，冤苦了一只不能说话辩诉的动物。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：三次养猫的对比、第三只猫悲剧的多重原因分析</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 三只猫的结局？</div><div class="ci">❓ 第三只猫的悲剧原因？</div><div class="ci">❓ 作者的反思？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 第一只：病死；第二只：被偷；第三只：被冤枉后死在外边</div><div class="nl"><span class="bull">▸</span> 第三只猫：长得丑、不活泼→被家人嫌弃→被误认为咬死鸟</div><div class="nl"><span class="bull">▸</span> 反思：不能凭主观好恶判断对错，不能欺负弱小</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《猫》通过三只猫的不同命运，特别是第三只猫被冤枉致死的悲剧，表达了作者对弱者的同情和对人性偏见的深刻反思。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a17">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📜 狼</span><span class="lmeta">— 蒲松龄 · 文言文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">一屠晚归，担中肉尽，止有剩骨。途中两狼，缀行甚远。
+屠惧，投以骨。一狼得骨止，一狼仍从。复投之，后狼止而前狼又至。骨已尽矣，而两狼之并驱如故。
+……狼亦黠矣，而顷刻两毙，禽兽之变诈几何哉？止增笑耳。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ要求：全文背诵+翻译+实词（缀、驱、眈眈、瞑、黠等）</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 故事梗概？</div><div class="ci">❓ 狼的狡猾体现在哪里？</div><div class="ci">❓ 屠户的形象变化？</div><div class="ci">❓ 寓意？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 屠户遇两狼→投骨→骨尽狼跟→奔倚柴堆→暴起杀狼</div><div class="nl"><span class="bull">▸</span> 狼：一狼假寐诱敌，一狼钻洞攻后——配合有术</div><div class="nl"><span class="bull">▸</span> 屠户：从恐惧→妥协→警觉→果断反击</div><div class="nl"><span class="bull">▸</span> 寓意：禽兽之变诈终究敌不过人的智慧与勇气</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《狼》通过屠户智斗两狼的故事，告诉我们面对狡诈的敌人，妥协退让没有出路，唯有勇敢反击才能取胜。</div>
+</div>
+</div></div><div class="unit-title">📂 第六单元 · 想象之翼</div><div class="lesson-card" id="card-7a18">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🏰 皇帝的新装</span><span class="lmeta">— 安徒生 · 童话</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">许多年前，有一个皇帝，为了穿得漂亮，不惜把所有的钱都花掉……
+
+可是他什么衣服也没穿呀！一个小孩子最后叫了出来。
+上帝哟，你听这个天真的声音！爸爸说。于是大家把这孩子讲的话私下里低声地传播开来。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：人物形象分析、童话的讽刺意义、结尾小孩的作用</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 故事梗概？</div><div class="ci">❓ 皇帝/大臣/骗子的特点？</div><div class="ci">❓ 小孩说真话的意义？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 两个骗子号称能织出愚蠢者看不见的布→皇帝和大臣都不敢说看不见→皇帝裸体游街</div><div class="nl"><span class="bull">▸</span> 皇帝：虚荣、愚蠢；大臣：虚伪、明哲保身</div><div class="nl"><span class="bull">▸</span> 小孩=天真无邪→唯一敢于说真话的人</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《皇帝的新装》是一篇经典讽刺童话。虚荣使人盲目，当所有人都在自欺欺人时，一个孩子的真话戳穿了一切。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a19">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🎵 天上的街市</span><span class="lmeta">— 郭沫若 · 诗歌</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">远远的街灯明了，好像闪着无数的明星。天上的明星现了，好像点着无数的街灯。
+
+我想那缥缈的空中，定然有美丽的街市……
+
+不信，请看那朵流星，是他们提着灯笼在走。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：背诵默写、联想与想象的区别、定然的作用</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 诗歌的意象？</div><div class="ci">❓ 联想和想象的区别？</div><div class="ci">❓ 为什么改写牛郎织女？</div><div class="ci">❓ 定然的重复作用？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 意象：街灯→明星→天上的街市→牛郎织女→流星=灯笼</div><div class="nl"><span class="bull">▸</span> 联想：街灯→明星（相似）；想象：天上街市→牛郎织女闲游（创造）</div><div class="nl"><span class="bull">▸</span> 传说中牛郎织女被隔开→诗中不甚宽广骑着牛儿来往=美好愿景</div><div class="nl"><span class="bull">▸</span> 四个定然=坚定语气→表达对理想世界的信念</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《天上的街市》由街灯联想到明星，进而想象出天上美丽的街市和自由幸福的牛郎织女。</div>
+</div>
+</div></div><div class="unit-title">📂 第三单元 · 学习生活</div><div class="lesson-card" id="card-7a22">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📜 《论语》十二章</span><span class="lmeta">— 孔子弟子 · 文言文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">子曰：学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？
+子曰：温故而知新，可以为师矣。
+子曰：学而不思则罔，思而不学则殆。
+子曰：三人行，必有我师焉。择其善者而从之，其不善者而改之。
+子在川上曰：逝者如斯夫，不舍昼夜。
+子曰：三军可夺帅也，匹夫不可夺志也。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ要求：全文背诵默写+每章翻译+思想内涵分析。重点：1/2/3/6/7/9/12章</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 《论语》是什么书？</div><div class="ci">❓ 十二章讲了哪些内容？</div><div class="ci">❓ 核心名句有哪些？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 《论语》=记录孔子及其弟子言行的语录体著作，儒家经典</div><div class="nl"><span class="bull">▸</span> 内容：学习方法(学而时习/温故知新/学思结合)、修身做人(人不知不愠/三省吾身)</div><div class="nl"><span class="bull">▸</span> 名句：温故知新/三人行必有我师/逝者如斯夫/匹夫不可夺志</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《论语》十二章涵盖了孔子关于学习方法和修身做人的核心思想。学思结合、三人行必有我师等已成为中华文化的精神基因。</div>
+</div>
+</div></div><div class="sem-title" id="sem-七下">七下</div><div class="unit-title">📂 第一单元 · 群星闪耀</div><div class="lesson-card" id="card-7b01">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">👤 邓稼先</span><span class="lmeta">— 杨振宁 · 传记</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">邓稼先于1924年出生在安徽省怀宁县……
+
+两弹元勋邓稼先……鞠躬尽瘁，死而后已。
+
+邓稼先是中国几千年传统文化所孕育出来的有最高奉献精神的儿子。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：人物精神品质分析、小标题的作用、作者情感</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 邓稼先做了什么事？</div><div class="ci">❓ 作者与邓稼先的关系？</div><div class="ci">❓ 人物精神？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 邓稼先：两弹元勋——领导中国原子弹和氢弹研制</div><div class="nl"><span class="bull">▸</span> 作者杨振宁=邓稼先的同学+挚友→独特的见证者视角</div><div class="nl"><span class="bull">▸</span> 精神：爱国、奉献、朴实、严谨——纯字概括一生</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《邓稼先》是杨振宁回忆挚友的传记文章。邓稼先放弃国外优越条件回国，隐姓埋名研制两弹，是中华民族脊梁式的人物。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b02">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 说和做</span><span class="lmeta">— 臧克家 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">人家说了再做，我是做了再说。人家说了也不一定做，我是做了也不一定说。
+
+作为学者的闻一多，做了再说，做了不说。作为革命家的闻一多，说了就做。
+
+他，是口的巨人。他，是行的高标。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：对比写法、过渡段的作用、结尾句赏析</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 闻一多的双重身份？</div><div class="ci">❓ 说和做的关系？</div><div class="ci">❓ 结尾句的含义？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 学者闻一多：潜心学术、做了不说——著述丰富</div><div class="nl"><span class="bull">▸</span> 革命家闻一多：挺身而出、说了就做——为民主献身</div><div class="nl"><span class="bull">▸</span> 口的巨人，行的高标=言行一致的典范</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《说和做》记述了闻一多先生作为学者和革命家的双重人生。从做了不说到说了就做，展现了一位知识分子以生命践行理想的壮丽篇章。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b04">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📜 孙权劝学</span><span class="lmeta">— 司马光 · 文言文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">初，权谓吕蒙曰：卿今当涂掌事，不可不学！蒙辞以军中多务。权曰：孤岂欲卿治经为博士邪！但当涉猎，见往事耳。卿言多务，孰若孤？孤常读书，自以为大有所益。蒙乃始就学。及鲁肃过寻阳，与蒙论议，大惊曰：卿今者才略，非复吴下阿蒙！蒙曰：士别三日，即更刮目相待，大兄何见事之晚乎！</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ要求：全文背诵+翻译。成语含义+古今异义词</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 故事讲了什么？</div><div class="ci">❓ 孙权怎么劝的？</div><div class="ci">❓ 成语有哪些？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 孙权劝吕蒙读书→吕蒙学习→鲁肃惊叹→刮目相待</div><div class="nl"><span class="bull">▸</span> 孙权劝学：以身说法+指出涉猎即可→降低心理门槛</div><div class="nl"><span class="bull">▸</span> 成语：吴下阿蒙(学识尚浅)、刮目相待(重新看待)</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《孙权劝学》以短小精悍的对话，展现了孙权善劝、吕蒙好学、鲁肃敬才的三方互动。士别三日刮目相待成为后世激励学习的经典成语。</div>
+</div>
+</div></div><div class="unit-title">📂 第二单元 · 家国情怀</div><div class="lesson-card" id="card-7b05">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🎵 黄河颂</span><span class="lmeta">— 光未然 · 诗歌</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">啊，朋友！黄河以它英雄的气魄，出现在亚洲的原野；它表现出我们民族的精神：伟大而又坚强！
+
+你是中华民族的摇篮！五千年的古国文化，从你这儿发源……
+
+我们民族的伟大精神，将要在你的哺育下发扬滋长！</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：背诵、象征手法分析、时代背景</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 诗歌的结构？</div><div class="ci">❓ 黄河的象征意义？</div><div class="ci">❓ 修辞手法？</div><div class="ci">❓ 创作背景？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 结构：朗诵词→歌词（望黄河→颂黄河→学黄河）</div><div class="nl"><span class="bull">▸</span> 黄河=中华民族的象征：摇篮(文明起源)、屏障(保卫)、巨人(精神)</div><div class="nl"><span class="bull">▸</span> 比喻/拟人/反复/呼告→层层递进的抒情</div><div class="nl"><span class="bull">▸</span> 1939年创作→抗日战争时期→激发民族斗志</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《黄河颂》以磅礴的气势歌颂了黄河的伟大坚强，实际上是在歌颂中华民族不屈不挠的精神。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b09">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🎵 木兰诗</span><span class="lmeta">— 北朝民歌 · 乐府诗</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">唧唧复唧唧，木兰当户织。不闻机杼声，唯闻女叹息……
+万里赴戎机，关山度若飞。朔气传金柝，寒光照铁衣。将军百战死，壮士十年归。
+……雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？</div>
+<p style="margin-top:6px;font-weight:600;font-size:13px;">🎬 视频讲解</p><div class="video-wrap"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Ab411v7J7&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe></div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ必考：全文背诵默写、互文修辞、木兰形象分析</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 故事脉络？</div><div class="ci">❓ 木兰的形象？</div><div class="ci">❓ 修辞手法？</div><div class="ci">❓ 扑朔迷离的意思？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 四部分：代父从军→十年征战→凯旋辞官→回家团圆</div><div class="nl"><span class="bull">▸</span> 形象：孝顺（代父从军）、勇敢（十年征战）、淡泊（辞官）、聪慧</div><div class="nl"><span class="bull">▸</span> 互文：东市买骏马…北市买长鞭=四处奔走置办装备</div><div class="nl"><span class="bull">▸</span> 扑朔迷离=雄兔脚扑朔雌兔眼迷离→事物难辨→成语</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《木兰诗》塑造了一位代父从军的巾帼英雄形象。忠孝两全、刚柔并济，是中国文学中最动人的女性形象。</div>
+</div>
+</div></div><div class="unit-title">📂 第三单元 · 凡人小事</div><div class="lesson-card" id="card-7b10">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 阿长与《山海经》</span><span class="lmeta">— 鲁迅 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">长妈妈，已经说过，是一个一向带领着我的女工……
+
+哥儿，有画儿的三哼经，我给你买来了！……我似乎遇着了一个霹雳，全体都震悚起来；赶紧去接过来，打开纸包，是四本小小的书，略略一翻，人面的兽，九头的蛇……果然都在内。
+
+这又使我发生新的敬意了，别人不肯做，或不能做的事，她却能够做成功。她确有伟大的神力。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：欲扬先抑手法、阿长形象分析、关键句赏析</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 阿长是什么人？</div><div class="ci">❓ 我对阿长的感情变化？</div><div class="ci">❓ 山海经的意义？</div><div class="ci">❓ 欲扬先抑手法？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 阿长=鲁迅家的保姆，没文化、粗俗、迷信但善良</div><div class="nl"><span class="bull">▸</span> 感情变化：不大佩服→不耐烦→空前敬意→新的敬意</div><div class="nl"><span class="bull">▸</span> 阿长不识字却买来《山海经》→别人都不当回事的事她做了</div><div class="nl"><span class="bull">▸</span> 欲扬先抑：前面写阿长的缺点→反衬后来的感动</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《阿长与山海经》是鲁迅回忆保姆阿长的散文。前面写她的粗俗，后面写她买《山海经》的温暖——欲扬先抑的写法让平凡的善良更加动人。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b11">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 老王</span><span class="lmeta">— 杨绛 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">我常坐老王的三轮。他蹬，我坐，一路上我们说着闲话。
+
+老王不仅老，还只有一只眼，另一只是田螺眼，瞎的。
+
+那是一个幸运的人对一个不幸者的愧怍。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：结尾句的含义（核心考点）、细节描写、人物形象</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 老王是个什么样的人？</div><div class="ci">❓ 作者为什么愧怍？</div><div class="ci">❓ 结尾句的含义？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 老王：蹬三轮的底层劳动者，瞎一只眼、穷苦、但善良</div><div class="nl"><span class="bull">▸</span> 愧怍=作者反思自己对老王关心不够→知识分子良知</div><div class="nl"><span class="bull">▸</span> 幸运的人=杨绛自己→物质上优于老王→但情感上是掠夺者</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《老王》记述了作者与三轮车夫老王的交往。一个幸运的人对一个不幸者的愧怍道出了知识分子面对底层劳动者时的心灵拷问。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b13">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📜 卖油翁</span><span class="lmeta">— 欧阳修 · 文言文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">陈康肃公善射，当世无双，公亦以此自矜。尝射于家圃，有卖油翁释担而立，睨之久而不去。见其发矢十中八九，但微颔之。
+康肃问曰：汝亦知射乎？吾射不亦精乎？翁曰：无他，但手熟尔。……乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿。因曰：我亦无他，惟手熟尔。康肃笑而遣之。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ要求：全文背诵+翻译。实词：善、矜、睨、颔、徐、遣</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 故事梗概？</div><div class="ci">❓ 卖油翁的核心观点？</div><div class="ci">❓ 人物形象？</div><div class="ci">❓ 告诉我们什么道理？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 陈尧咨射箭自傲→卖油翁但微颔之→倒油穿过铜钱孔→惟手熟尔</div><div class="nl"><span class="bull">▸</span> 无他，但手熟尔=没什么特别的，只是熟练罢了</div><div class="nl"><span class="bull">▸</span> 陈尧咨：自傲→忿然→释然；卖油翁：淡定从容→以技服人</div><div class="nl"><span class="bull">▸</span> 道理：熟能生巧→任何技能的极致都是反复练习的结果</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《卖油翁》以射箭和倒油两件小事，道出了熟能生巧的朴素真理。真正的高手往往最谦虚。</div>
+</div>
+</div></div><div class="unit-title">📂 第四单元 · 修身正己</div><div class="lesson-card" id="card-7b15">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📖 驿路梨花</span><span class="lmeta">— 彭荆风 · 小说</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">山，好大的山啊！起伏的青山一座挨一座……
+
+一座草顶、竹篾泥墙的小屋出现在梨树林边……屋里漆黑，没有灯也没有人声。
+
+快看，有人来了！……原来是一群哈尼小姑娘。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：悬念设置、倒叙插叙、梨花的象征意义</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 小茅屋是谁建的？</div><div class="ci">❓ 悬念设置如何？</div><div class="ci">❓ 梨花的象征？</div><div class="ci">❓ 主题？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 解放军建小屋→梨花姑娘照料→梨花出嫁后妹妹接替→过路人也添补给</div><div class="nl"><span class="bull">▸</span> 层层悬念→由谁是小屋主人串起全文→最后发现是一个群体</div><div class="nl"><span class="bull">▸</span> 梨花=洁白美丽→象征助人为乐的雷锋精神</div><div class="nl"><span class="bull">▸</span> 主题：雷锋精神代代相传→驿路梨花处处开</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《驿路梨花》以寻找小茅屋主人为线索，设置了层层悬念。驿路梨花处处开，雷锋精神在边疆代代相传。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b17">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📜 短文两篇</span><span class="lmeta">— 刘禹锡/周敦颐 · 文言文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">【陋室铭】山不在高，有仙则名。水不在深，有龙则灵。斯是陋室，惟吾德馨……孔子云：何陋之有？
+【爱莲说】水陆草木之花，可爱者甚蕃。晋陶渊明独爱菊……予独爱莲之出淤泥而不染，濯清涟而不妖……莲，花之君子者也。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ必考：两篇全文背诵默写+翻译。托物言志手法、对比手法</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 两篇分别表达了什么？</div><div class="ci">❓ 陋室铭的结构？</div><div class="ci">❓ 莲的象征意义？</div><div class="ci">❓ 名句背诵？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 陋室铭：屋子简陋但品德高尚→安贫乐道的生活态度</div><div class="nl"><span class="bull">▸</span> 结构：山水起兴→陋室不陋→类比诸葛庐/子云亭→何陋之有</div><div class="nl"><span class="bull">▸</span> 爱莲说：莲=君子——出淤泥不染(洁身自好)、不妖不蔓(正直)</div><div class="nl"><span class="bull">▸</span> 名句：何陋之有 / 出淤泥而不染，濯清涟而不妖</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《陋室铭》展现安贫乐道的君子之风。《爱莲说》用出淤泥而不染塑造了莲的君子形象。两篇都是托物言志的名作。</div>
+</div>
+</div></div><div class="unit-title">📂 第五单元 · 生活哲理</div><div class="lesson-card" id="card-7b18">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 紫藤萝瀑布</span><span class="lmeta">— 宗璞 · 散文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">我不由得停住了脚步。
+
+从未见过开得这样盛的藤萝，只见一片辉煌的淡紫色，像一条瀑布，从空中垂下，不见其发端，也不见其终极……
+
+花和人都会遇到各种各样的不幸，但是生命的长河是无止境的。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：主旨句赏析、借景抒情手法、紫藤萝描写技巧</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 文章结构？</div><div class="ci">❓ 紫藤萝的象征？</div><div class="ci">❓ 关键句的含义？</div><div class="ci">❓ 写作背景？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 停住脚步→细细观赏→感悟生命</div><div class="nl"><span class="bull">▸</span> 紫藤萝=生命的象征：遭遇不幸(稀落)→重新盛开(繁茂)</div><div class="nl"><span class="bull">▸</span> 花和人都会遇到不幸，但生命的长河无止境=全文主旨</div><div class="nl"><span class="bull">▸</span> 背景：文革中作者家庭受难，弟弟病重→借花喻人</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《紫藤萝瀑布》由繁盛的紫藤萝引发对生命的感悟。花和人都会遇到各种各样的不幸，但是生命的长河是无止境的。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b20">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🎵 外国诗二首</span><span class="lmeta">— 普希金/弗罗斯特 · 诗歌</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">【假如生活欺骗了你】假如生活欺骗了你，不要悲伤，不要心急！忧郁的日子里须要镇静：相信吧，快乐的日子将会来临。
+【未选择的路】黄色的树林里分出两条路，可惜我不能同时去涉足……我选择了人迹更少的一条，从此决定了我一生的道路。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 两首诗的主题？</div><div class="ci">❓ 普希金的诗告诉我们什么？</div><div class="ci">❓ 弗罗斯特的选择有什么意义？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 《假如生活欺骗了你》：乐观面对逆境→未来可期</div><div class="nl"><span class="bull">▸</span> 《未选择的路》：人生选择→走少数人走的路</div><div class="nl"><span class="bull">▸</span> 普希金：俄罗斯诗人→在流放中写作→对生活的坚定信念</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>两首诗从不同角度探讨人生。假如生活欺骗了你告诉我们逆境中要保持乐观，未选择的路提醒我们人生选择的重量。</div>
+</div>
+</div></div><div class="unit-title">📂 第六单元 · 科幻探险</div><div class="lesson-card" id="card-7b21">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">👤 伟大的悲剧</span><span class="lmeta">— 茨威格 · 传记</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">1912年1月16日这一天，斯科特一行清晨启程……
+
+他们发现雪地上插着一根滑雪杆……是挪威的国旗。以阿蒙森为首的挪威人已在他们之先到过这里了。
+
+我们要像绅士一样死去了……斯科特在日记中写道。</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：标题含义分析（伟大与悲剧的辩证关系）</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 斯科特的悲剧是什么？</div><div class="ci">❓ 伟大体现在哪里？</div><div class="ci">❓ 标题为什么叫伟大的悲剧？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 斯科特：第二个到达南极极点→在返回途中全员遇难</div><div class="nl"><span class="bull">▸</span> 悲剧：第二名+全队牺牲</div><div class="nl"><span class="bull">▸</span> 伟大：诚实(承认失败)、团结(不抛弃队友)、献身科学(带岩石标本)</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《伟大的悲剧》记述了斯科特南极探险队悲壮的失败。他们诚实、团结、献身科学的精神使这场失败成为伟大的悲剧。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b22">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📋 太空一日</span><span class="lmeta">— 杨利伟 · 记叙文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">2003年10月15日，是中国人永远值得铭记的日子。
+
+火箭起飞了。我全身用力，肌肉紧张……但我的头脑非常清醒。
+
+我看到一个极其壮观的现象……我看到飞船绕着地球飞行。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 杨利伟是谁？</div><div class="ci">❓ 起飞时感觉到了什么？</div><div class="ci">❓ 文章写了哪些过程？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 杨利伟：中国首位进入太空的航天员(2003年神舟五号)</div><div class="nl"><span class="bull">▸</span> 起飞：剧烈振动→26秒共振痛苦→但头脑清醒→坚持下来</div><div class="nl"><span class="bull">▸</span> 过程：起飞→太空飞行→返回→着陆</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《太空一日》以第一人称记述了中国首次载人航天的全过程。杨利伟用朴实真挚的语言记录了太空飞行的震撼体验。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b23">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🚀 带上她的眼睛</span><span class="lmeta">— 刘慈欣 · 科幻小说</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">我要去度假，主任让我带一双眼睛去。
+
+所谓眼睛就是一副传感眼镜……
+
+我怕封闭……她小声说。
+
+……现在我终于明白了。她，是落日六号的领航员，她将永远被困在地心。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 眼睛是什么？</div><div class="ci">❓ 她的处境是什么？</div><div class="ci">❓ 科幻与人文的结合？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 眼睛=传感眼镜→共享视觉和感受→她通过我的眼睛看世界</div><div class="nl"><span class="bull">▸</span> 她=落日六号领航员→被困地心→永远无法回来</div><div class="nl"><span class="bull">▸</span> 科幻设定+人文关怀：一个女孩最后的看世界</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《带上她的眼睛》以科幻设定承载了一个令人心碎的故事——一个被困地心的女孩，通过传感眼镜最后一次看世界。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b24">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📜 河中石兽</span><span class="lmeta">— 纪昀 · 文言文</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">沧州南一寺临河干，山门圮于河，二石兽并沉焉。阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。棹数小舟，曳铁钯，寻十余里无迹。
+一讲学家设帐寺中，闻之笑曰：尔辈不能究物理。是非木杮，岂能为暴涨携之去？乃石性坚重，沙性松浮，湮于沙上，渐沉渐深耳。众服为确论。
+一老河兵闻之，又笑曰：凡河中失石，当求之于上流……如其言，果得于数里外。
+然则天下之事，但知其一，不知其二者多矣，可据理臆断欤？</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ要求：全文背诵+翻译。实词：圮、阅、棹、曳、湮、啮。但知其一不知其二的含义</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 三种找石兽的方案？</div><div class="ci">❓ 老河兵为什么是对的？</div><div class="ci">❓ 文章告诉我们什么？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 僧人：往下游找→错</div><div class="nl"><span class="bull">▸</span> 讲学家：往深处挖→错（只考虑石重沙松）</div><div class="nl"><span class="bull">▸</span> 老河兵：往上游找→对（水流冲沙形成坑→石兽向上游翻滚）</div><div class="nl"><span class="bull">▸</span> 道理：实践出真知——不能只凭理论臆断</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《河中石兽》通过寻找石兽的故事告诉我们：理论推断不能代替实践经验。实践出真知。</div>
+</div>
+</div></div><div class="unit-title">📂 第一单元 · 四季美景</div><div class="lesson-card" id="card-7a03">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 雨的四季</span><span class="lmeta">— 刘湛秋 · 散文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">我喜欢雨，无论什么季节的雨，我都喜欢。她给我的形象和记忆，永远是美的。
+春天，树叶开始闪出黄青，花苞轻轻地在风中摆动……而夏天，就更是别有一番风情了……当田野上染上一层金黄，各种各样的果实摇着铃铛的时候，雨，似乎也像出嫁生了孩子的母亲，显得端庄而又沉思了……</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 文章结构？</div><div class="ci">❓ 四季雨的特点？</div><div class="ci">❓ 拟人手法的运用？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 总分总结构：总起→春夏秋冬四段→总结</div><div class="nl"><span class="bull">▸</span> 春雨：温柔娇媚；夏雨：热烈粗犷；秋雨：端庄沉静；冬雨：自然平静</div><div class="nl"><span class="bull">▸</span> 雨被拟人化为她——像女性一样有不同生命阶段</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《雨的四季》按春夏秋冬的顺序描绘了雨在不同季节的姿态，用拟人化手法赋予雨以生命和性格。</div>
+</div>
+</div></div><div class="unit-title">📂 第四单元 · 人生之舟</div><div class="lesson-card" id="card-7a13">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📋 走一步，再走一步</span><span class="lmeta">— 莫顿·亨特 · 记叙文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">时间在慢慢地过去。影子在慢慢拉长……我每次只移动一小步，慢慢爬下悬崖。最后，我一脚踩在崖下的岩石上，投入了父亲强壮的手臂中。
+我曾屡次发现……不要想着远在下面的岩石，而要着眼于那最初的一小步，走了这一步再走下一步，直到抵达我所要到的地方。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 写了什么故事？</div><div class="ci">❓ 父亲的引导方式？</div><div class="ci">❓ 走一步再走一步的含义？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 小时候爬悬崖被困→父亲引导只走一小步→成功脱险</div><div class="nl"><span class="bull">▸</span> 父亲：不直接抱下来，而是一步步引导孩子自己克服恐惧</div><div class="nl"><span class="bull">▸</span> 走一步再走一步=分解大困难为小步骤，逐个击破</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《走一步，再走一步》通过童年爬悬崖的经历，告诉我们：面对巨大困难时，专注于眼前的一小步，一步一步就能到达终点。</div>
+</div>
+</div></div><div class="unit-title">📂 第五单元 · 动物与人</div><div class="lesson-card" id="card-7a16">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🔬 动物笑谈</span><span class="lmeta">— 康拉德·劳伦兹 · 科普文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">在研究高等动物的行为时，常常会发生一些趣事……
+我匍匐在草丛里，学着母水鸭的叫声……那个星期天，当我带着那群小鸭子在我们园里青青的草上又蹲又爬又叫地走着，而心中正为它们的服从而暗自得意的时候，猛一抬头，却看见园子的栏杆边排着一排人……</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 作者是谁？</div><div class="ci">❓ 写了哪些趣事？</div><div class="ci">❓ 科学精神体现在哪里？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 劳伦兹：奥地利动物行为学家，诺贝尔奖得主</div><div class="nl"><span class="bull">▸</span> 趣事：学母鸭叫带小鸭；模仿鹦鹉叫声被当成疯子</div><div class="nl"><span class="bull">▸</span> 幽默诙谐的语言→把枯燥的科学研究写得生动有趣</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《动物笑谈》以幽默诙谐的笔调讲述了作者研究动物行为的趣事，展现了科学家献身研究的热情和严谨求实的精神。</div>
+</div>
+</div></div><div class="unit-title">📂 第六单元 · 想象之翼</div><div class="lesson-card" id="card-7a20">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🌙 女娲造人</span><span class="lmeta">— 袁珂 · 神话</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">天地开辟以后，天上有了太阳、月亮和星星……只是没有人类。
+她顺手从池边掘起一团黄泥，掺和了水，在手里揉团着，揉团着，揉团成了第一个娃娃模样的小东西。
+她把这个小东西放到地面上。说也奇怪，这个泥捏的小家伙，刚一接触地面，就活了起来，并且开口就喊：妈妈！</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 女娲为什么造人？</div><div class="ci">❓ 造人方法有什么变化？</div><div class="ci">❓ 神话的特点？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 女娲感到孤独→用黄泥捏人→后来用藤条甩泥浆批量造人</div><div class="nl"><span class="bull">▸</span> 从精细捏制→批量生产（解释人类社会等级的由来）</div><div class="nl"><span class="bull">▸</span> 神话特点：解释世界起源+丰富想象力+体现人类探索精神</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《女娲造人》是中国古代创世神话。女娲用黄土造人，解释了人类起源，展现了先民丰富的想象力和对生命的敬畏。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7a21">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">🦊 寓言四则</span><span class="lmeta">— 伊索/吕氏春秋/列子 · 寓言</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">【赫尔墨斯和雕像者】赫尔墨斯想知道他在人间受到多大的尊重，就化作凡人，来到一个雕像者的店里……
+【蚊子和狮子】蚊子飞到狮子面前，对他说：我不怕你……蚊子战胜了狮子，又吹着喇叭，唱着凯歌飞走，却被蜘蛛网粘住了。
+【穿井得一人】宋之丁氏，家无井而出溉汲……国人道之，闻之于宋君。宋君令人问之于丁氏，丁氏对曰：得一人之使，非得一人于井中也。
+【杞人忧天】杞国有人忧天地崩坠，身亡所寄，废寝食者。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 四则寓言分别讲了什么？</div><div class="ci">❓ 各自的寓意？</div><div class="ci">❓ 寓言的特点？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 赫尔墨斯：自以为是者的尴尬→不要自视过高</div><div class="nl"><span class="bull">▸</span> 蚊子和狮子：弱者也有胜利的可能→但不能得意忘形</div><div class="nl"><span class="bull">▸</span> 穿井得一人：道听途说的荒谬→不能轻信传闻</div><div class="nl"><span class="bull">▸</span> 杞人忧天：不必要的担忧→不要为不会发生的事焦虑</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>四则寓言分别讽刺了自大、得意忘形、轻信谣言和不必要的担忧。</div>
+</div>
+</div></div><div class="unit-title">📂 第一单元 · 群星闪耀</div><div class="lesson-card" id="card-7b03">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 回忆鲁迅先生</span><span class="lmeta">— 萧红 · 散文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">鲁迅先生的笑声是明朗的，是从心里的欢喜。若有人说了什么可笑的话，鲁迅先生笑得连烟卷都拿不住了，常常是笑得咳嗽起来。
+鲁迅先生的书桌，整整齐齐的，写好的文章压在书下边……</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 写了鲁迅哪些生活细节？</div><div class="ci">❓ 鲁迅的形象特点？</div><div class="ci">❓ 以小见大的写法？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 细节：笑声明朗、烟卷拿起又放下、书桌整齐、对青年无私帮助</div><div class="nl"><span class="bull">▸</span> 日常生活化的鲁迅不等于横眉冷对的斗士形象→更加立体温暖</div><div class="nl"><span class="bull">▸</span> 以小见大：通过日常琐事展现伟人的真实性格</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《回忆鲁迅先生》以细腻的笔触捕捉了鲁迅日常生活中的点滴——一个爱笑、严谨、关怀青年的鲁迅。</div>
+</div>
+</div></div><div class="unit-title">📂 第二单元 · 家国情怀</div><div class="lesson-card" id="card-7b06">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📋 老山界</span><span class="lmeta">— 陆定一 · 记叙文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">满天都是星光，火把也亮起来了。从山脚向上望，只见火把排成许多之字形，一直连到天上……
+这真是我生平没见过的奇观。
+走了半天，忽然前面又走不动了。传来的话说，前面又有一段路在峭壁上，马不能走。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 老山界是哪座山？</div><div class="ci">❓ 写了什么困难？</div><div class="ci">❓ 红军的品质？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 老山界=长征途中翻越的第一座大山</div><div class="nl"><span class="bull">▸</span> 困难：山路陡峭、山高路远、露宿峭壁</div><div class="nl"><span class="bull">▸</span> 红军品质：不怕困难、乐观主义、革命信念</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《老山界》记述了红军长征途中翻越老山界的艰难经历，体现了革命战士的坚强意志。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b07">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📰 谁是最可爱的人</span><span class="lmeta">— 魏巍 · 通讯</span> <span class="rdfz-tag">RDFZ考点</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">在朝鲜的每一天，我都被一些东西感动着……我越来越深刻地感觉到谁是我们最可爱的人！
+……烈士们的遗体，保留着各种各样的姿势……有抱住敌人腰的，有抱住敌人头的……</div>
+<p class="rd-note">🏫 <strong>人大附中常考点：</strong>RDFZ重点：三个事例的选择与安排、标题含义</p>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 最可爱的人指谁？</div><div class="ci">❓ 写了哪三个事例？</div><div class="ci">❓ 为什么选这三个？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 最可爱的人=志愿军战士</div><div class="nl"><span class="bull">▸</span> 三个事例：松骨峰战斗(英雄主义)→烈火中救儿童(国际主义)→防空洞吃雪(乐观主义)</div><div class="nl"><span class="bull">▸</span> 三个事例层层递进：群体→个体；战斗→和平；壮烈→温情</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《谁是最可爱的人》是抗美援朝中的经典通讯。用三个典型事例展现了志愿军战士的英雄主义、国际主义和乐观主义。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b08">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 土地的誓言</span><span class="lmeta">— 端木蕻良 · 散文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">对于广大的关东原野，我心里怀着挚痛的热爱……
+土地，原野，我的家乡，你必须被解放！你必须站立！
+为了她，我愿付出一切。我必须看见一个更美丽的故乡出现在我的面前——或者我的坟前。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 作者对土地的情感？</div><div class="ci">❓ 写作背景？</div><div class="ci">❓ 泛滥一词的妙处？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 挚痛的热爱=爱得深沉而痛苦</div><div class="nl"><span class="bull">▸</span> 背景：1941年九一八事变10周年→东北沦陷→作者流亡关内</div><div class="nl"><span class="bull">▸</span> 泛滥=感情如洪水般无法抑制→比澎湃更有冲击力</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《土地的誓言》是流亡关内的东北作家面对故土沦陷发出的呐喊。挚痛的热爱道尽了失去家园的悲愤和收复失地的决心。</div>
+</div>
+</div></div><div class="unit-title">📂 第三单元 · 凡人小事</div><div class="lesson-card" id="card-7b12">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📖 台阶</span><span class="lmeta">— 李森祥 · 小说</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">父亲总觉得我们家的台阶低……
+台阶高，屋主人的地位就相应高。
+……父亲坐在绿阴里，能看见别人家高高的台阶……</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 父亲为什么想造高台阶？</div><div class="ci">❓ 台阶的象征意义？</div><div class="ci">❓ 父亲的形象？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 台阶高=地位高（当地风俗）→父亲一生梦想=造九级台阶</div><div class="nl"><span class="bull">▸</span> 父亲：勤劳朴实、有尊严——为造台阶省吃俭用一辈子</div><div class="nl"><span class="bull">▸</span> 台阶造好了→父亲却老了→物质改善却失去了精神劲头</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《台阶》讲述了一个农民父亲用大半辈子造高台阶的故事。台阶造好了，人却老了——物质目标达成的同时，精神追求似乎走到了尽头。</div>
+</div>
+</div></div><div class="unit-title">📂 第四单元 · 修身正己</div><div class="lesson-card" id="card-7b14">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 叶圣陶先生二三事</span><span class="lmeta">— 张中行 · 散文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">叶圣陶先生于1988年2月16日逝世……
+凡是同叶圣陶先生有些交往的……无不为他的待人厚而深受感动……
+文字之外，日常交往，他同样是一以贯之，宽厚待人。</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 叶圣陶先生的特点？</div><div class="ci">❓ 作者选取了哪些事例？</div><div class="ci">❓ 待人厚的具体表现？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 叶圣陶=作家、教育家——优秀的语言艺术家</div><div class="nl"><span class="bull">▸</span> 核心品质：待人厚（宽厚待人）、律己严</div><div class="nl"><span class="bull">▸</span> 事例：为吕叔湘描标点→修润文章一丝不苟→送客必送到大门外</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《叶圣陶先生二三事》通过几件日常小事，展现了叶圣陶先生宽厚待人、严谨自律的品格。待人厚，律己严是对他最精炼的概括。</div>
+</div>
+</div></div><div class="lesson-card" id="card-7b16">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">💬 最苦与最乐</span><span class="lmeta">— 梁启超 · 议论文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">人生什么事最苦呢？贫吗？不是。失意吗？不是。老吗？死吗？都不是。我说人生最苦的事，莫苦于身上背着一种未来的责任。
+责任越重大，负责的日子越久长，到责任完了时，海阔天空，心安理得，那快乐还要加几倍哩！</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 最苦是什么？</div><div class="ci">❓ 最乐是什么？</div><div class="ci">❓ 论证方法？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 最苦=背负未完成的责任</div><div class="nl"><span class="bull">▸</span> 最乐=完成责任后的轻松和心安</div><div class="nl"><span class="bull">▸</span> 论证方法：设问(自问自答)→举例(圣贤豪杰)→对比(苦与乐)</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《最苦与最乐》以自问自答的方式，论述了责任之苦与尽责之乐。尽得大责任，就得大快乐。</div>
+</div>
+</div></div><div class="unit-title">📂 第五单元 · 生活哲理</div><div class="lesson-card" id="card-7b19">
+<div class="lesson-header" onclick="var b=this.nextElementSibling;b.classList.toggle('open');this.querySelector('.larrow').style.transform=b.classList.contains('open')?'rotate(180deg)':'rotate(0deg)'">
+      <div><span class="ltitle">📝 一棵小桃树</span><span class="lmeta">— 贾平凹 · 散文</span></div>
+      <span class="larrow">▼</span></div>
+<div class="lesson-body">
+<div class="text-block">我常常想要给我的小桃树写点文章，但却终没有写就一个字来……
+雨还在下着，我的小桃树千百次地俯下身去，又千百次地挣扎起来……
+我心里稍稍有些安慰了。啊，小桃树啊！我该怎么感激你？</div>
+<p style="margin-top:8px;font-weight:700;font-size:13px;">📝 康奈尔笔记示范</p>
+<div class="cor-box">
+<div class="cor-cue"><div class="ci">❓ 小桃树的经历？</div><div class="ci">❓ 我与小桃树的关系？</div><div class="ci">❓ 托物言志的手法？</div></div>
+<div class="cor-note"><div class="nl"><span class="bull">▸</span> 小桃树：被遗忘在角落→瘦弱→风雨中挣扎→终开花</div><div class="nl"><span class="bull">▸</span> 我的成长=小桃树的成长→都是不被看好但顽强生长</div><div class="nl"><span class="bull">▸</span> 托物言志：借小桃树的遭遇表达自己对人生的感悟</div></div>
+<div class="cor-sum"><strong>💡 总结：</strong>《一棵小桃树》借一棵被遗忘却顽强生长的小桃树，表达了作者对生命韧性的感悟。是所有不被看好却坚持前行者的写照。</div>
+</div>
+</div></div>
+<div class="stats">📚 七年级语文人教版全册 · 46篇课文 · 康奈尔笔记法整理 · 人大附中考点标注 · 2个B站讲解视频</div>
+</div>
+</body></html>

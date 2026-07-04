@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>康奈尔笔记法 · 小学生手把手教程 v2</title>
+<style>
+  :root {
+    --coral: #FF6B6B; --teal: #4ECDC4; --yellow: #FFE66D;
+    --purple: #A78BFA; --green: #6BCB77; --blue: #4D96FF;
+    --bg: #FFF8F0; --card: #FFFFFF; --text: #2D3436; --text2: #636E72; --border: #E8E0D8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px;}
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 50%, #4ECDC4 100%);
+    padding: 50px 20px 40px; text-align: center; border-radius: 0 0 40px 40px; margin-bottom: 30px;
+  }
+  .hero h1 { font-size: 38px; color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.1); font-weight: 800; }
+  .hero .subtitle { font-size: 18px; color: rgba(255,255,255,0.9); margin-top: 6px; }
+  .hero .age-badge {
+    display: inline-block; background: rgba(255,255,255,0.3); backdrop-filter: blur(10px);
+    padding: 5px 18px; border-radius: 20px; margin-top: 12px; font-size: 14px; color: #fff; font-weight: 600;
+  }
+
+  /* Navigation tabs */
+  .nav-tabs {
+    display: flex; gap: 4px; margin-bottom: 25px; flex-wrap: wrap;
+    background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    position: sticky; top: 10px; z-index: 50;
+  }
+  .nav-tab {
+    padding: 10px 16px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 14px;
+    border: none; background: transparent; color: var(--text2); transition: all 0.2s; font-family: inherit;
+  }
+  .nav-tab:hover { background: #f5f5f5; }
+  .nav-tab.active { background: var(--coral); color: #fff; }
+
+  /* Sections */
+  .section {
+    background: var(--card); border-radius: 20px; padding: 30px 28px;
+    margin-bottom: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 2px solid var(--border);
+  }
+  .section h2 { font-size: 24px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section h3 { font-size: 19px; margin: 16px 0 8px; }
+
+  /* Cornell Diagram */
+  .cornell-diagram {
+    position: relative; width: 100%; max-width: 300px; aspect-ratio: 3/4;
+    border: 3px solid #2D3436; border-radius: 8px; margin: 15px auto; overflow: hidden;
+  }
+  .cornell-diagram .zone {
+    position: absolute; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; text-align: center; padding: 6px; transition: all 0.3s;
+  }
+  .zone:hover { filter: brightness(0.95); transform: scale(1.02); }
+  .zone-cue { top:0;left:0;width:28%;height:100%;background:rgba(78,205,196,0.12);border-right:2px dashed #4ECDC4; }
+  .zone-note { top:0;right:0;width:72%;height:78%;background:rgba(77,150,255,0.06); }
+  .zone-summary { bottom:0;left:0;right:0;height:22%;background:rgba(167,139,250,0.1);border-top:2px dashed #A78BFA; }
+  .zone-label { position:absolute;font-size:11px;color:#636E72;font-weight:600;pointer-events:none; }
+
+  /* Example grid */
+  .example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+  .example-card {
+    border: 2px solid var(--border); border-radius: 14px; padding: 18px; cursor: pointer;
+    transition: all 0.3s; background: #fff;
+  }
+  .example-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+  .example-card .subject {
+    font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 12px;
+    display: inline-block; margin-bottom: 8px;
+  }
+  .sub-chinese { background: rgba(255,107,107,0.15); color: #D63031; }
+  .sub-math { background: rgba(77,150,255,0.15); color: #2D6ED0; }
+  .sub-science { background: rgba(107,203,119,0.15); color: #2D8A3E; }
+  .example-card .title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .example-card .desc { font-size: 13px; color: var(--text2); }
+
+  /* Steps */
+  .step-list { counter-reset: step; list-style: none; }
+  .step-list li {
+    counter-increment: step; padding: 16px 16px 16px 60px; margin-bottom: 12px;
+    border-radius: 12px; position: relative; transition: transform 0.2s;
+  }
+  .step-list li:hover { transform: translateX(4px); }
+  .step-list li::before {
+    content: counter(step); position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: #fff;
+  }
+  .step-list li:nth-child(1) { background: rgba(255,107,107,0.08); } .step-list li:nth-child(1)::before { background: var(--coral); }
+  .step-list li:nth-child(2) { background: rgba(78,205,196,0.08); } .step-list li:nth-child(2)::before { background: var(--teal); }
+  .step-list li:nth-child(3) { background: rgba(255,230,109,0.12); } .step-list li:nth-child(3)::before { background: #F0C000; }
+  .step-list li:nth-child(4) { background: rgba(167,139,250,0.08); } .step-list li:nth-child(4)::before { background: var(--purple); }
+  .step-list li:nth-child(5) { background: rgba(107,203,119,0.08); } .step-list li:nth-child(5)::before { background: var(--green); }
+  .step-list li strong { font-size: 17px; display: block; margin-bottom: 2px; }
+
+  /* Note preview */
+  .note-preview {
+    border: 2px solid #2D3436; border-radius: 8px; height: 420px; display: flex; flex-wrap: wrap;
+    font-size: 13px; line-height: 1.6; overflow: hidden;
+  }
+  .note-preview .np-cue { width:28%; padding:12px 8px; background:rgba(78,205,196,0.08); border-right:2px dashed #4ECDC4; }
+  .note-preview .np-note { width:72%; padding:12px 12px; background:rgba(77,150,255,0.04); }
+  .note-preview .np-summary {
+    width:100%; padding:10px 12px; background:rgba(167,139,250,0.06); border-top:2px dashed #A78BFA; height:20%;
+  }
+  .np-cue .cue-item { margin-bottom: 8px; font-weight: 600; color: #0D7377; }
+  .np-note .note-line { margin-bottom: 5px; display: flex; gap: 4px; }
+  .bullet { color: #4D96FF; flex-shrink: 0; }
+
+  /* Collapsible */
+  .collapse-btn {
+    width:100%; text-align:left; padding: 14px 18px; background: #f9f9f9; border:2px solid var(--border);
+    border-radius: 12px; cursor:pointer; font-size:16px; font-weight:700; font-family:inherit;
+    display:flex; justify-content:space-between; align-items:center; transition:all 0.2s;
+  }
+  .collapse-btn:hover { background: #f0f0f0; }
+  .collapse-btn .arrow { transition: transform 0.3s; font-size: 14px; }
+  .collapse-btn.open .arrow { transform: rotate(180deg); }
+  .collapse-content { display:none; padding:16px; border:2px solid var(--border); border-top:none; border-radius:0 0 12px 12px; background:#fafafa; }
+  .collapse-content.open { display:block; }
+
+  /* Text content */
+  .text-content {
+    font-size: 15px; line-height: 2; max-height: 400px; overflow-y: auto;
+    padding: 10px 0; white-space: pre-wrap;
+  }
+  .text-content p { margin-bottom: 8px; text-indent: 2em; }
+  .text-content .highlight { background: rgba(255,230,109,0.3); padding: 1px 3px; border-radius: 3px; }
+
+  /* Video */
+  .video-container {
+    position: relative; padding-bottom: 56.25%; height:0; overflow: hidden;
+    border-radius: 12px; border: 2px solid var(--border); margin: 12px 0;
+  }
+  .video-container iframe {
+    position: absolute; top:0; left:0; width:100%; height:100%; border: none; border-radius: 10px;
+  }
+  .video-label {
+    font-size: 13px; color: var(--text2); margin-bottom: 4px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; margin-bottom: 15px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 16px; border: 2px solid var(--border); border-radius: 20px; cursor: pointer;
+    font-weight: 600; font-size: 13px; background: #fff; font-family: inherit; transition: all 0.2s;
+  }
+  .tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Practice */
+  .cornell-editor {
+    display: grid; grid-template-columns: 1fr 3fr; grid-template-rows: auto auto; gap: 8px;
+  }
+  .cornell-editor textarea {
+    width: 100%; border: 2px solid var(--border); border-radius: 10px; padding: 12px;
+    font-family: inherit; font-size: 14px; resize: vertical; line-height: 1.6;
+  }
+  .cornell-editor textarea:focus { outline: none; border-color: var(--coral); }
+  .cornell-editor .cue-area { grid-column: 1; grid-row: 1; min-height: 160px; }
+  .cornell-editor .note-area { grid-column: 2; grid-row: 1; min-height: 160px; }
+  .cornell-editor .summary-area { grid-column: 1/-1; grid-row: 2; min-height: 70px; }
+  .zone-title-p { font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text2); }
+  .btn {
+    padding: 10px 22px; border: none; border-radius: 10px; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+  }
+  .btn-primary { background: var(--coral); color: #fff; }
+  .btn-primary:hover { background: #E55A5A; transform: translateY(-1px); }
+  .btn-secondary { background: #fff; color: var(--coral); border: 2px solid var(--coral); }
+  .btn-outline { background: #fff; color: var(--teal); border: 2px solid var(--teal); }
+
+  /* Tips */
+  .tip-box { background: rgba(255,230,109,0.15); border: 2px solid var(--yellow); border-radius: 14px; padding: 16px; margin-top: 16px; }
+  .tip-box .tip-title { font-weight: 800; font-size: 15px; margin-bottom: 8px; }
+  .tip-box ul { padding-left: 18px; }
+  .tip-box li { margin-bottom: 4px; font-size: 14px; }
+
+  /* Tracker */
+  .tracker { display: flex; gap: 8px; margin-top: 20px; justify-content: center; flex-wrap: wrap; }
+  .tracker-dot {
+    width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--border);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    font-weight: 700; transition: all 0.3s; background: #fff; font-size: 13px;
+  }
+  .tracker-dot.done { background: var(--green); border-color: var(--green); color: #fff; }
+
+  .footer { text-align: center; padding: 35px 20px; color: var(--text2); font-size: 14px; }
+
+  /* Modal */
+  .modal-overlay { display:none; position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(0,0,0,0.5); z-index:100; align-items:center; justify-content:center; }
+  .modal-overlay.active { display:flex; }
+  .modal {
+    background: #fff; border-radius: 20px; padding: 28px; max-width: 750px; width: 95%;
+    max-height: 85vh; overflow-y: auto; position: relative;
+  }
+  .modal .close-btn {
+    position: absolute; top: 12px; right: 18px; background: none; border: none;
+    font-size: 26px; cursor: pointer; color: var(--text2); width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal .close-btn:hover { background: #f0f0f0; }
+
+  @media (max-width:700px) {
+    .cornell-editor { grid-template-columns:1fr; }
+    .cornell-editor .cue-area { grid-column:1; grid-row:1; }
+    .cornell-editor .note-area { grid-column:1; grid-row:2; }
+    .cornell-editor .summary-area { grid-column:1; grid-row:3; }
+    .note-preview { height: auto; flex-direction: column; }
+    .note-preview .np-cue { width:100%; border-right:none; border-bottom:2px dashed #4ECDC4; }
+    .note-preview .np-note { width:100%; }
+  }
+
+  @media print {
+    body { background:#fff; }
+    .hero { background:#fff; padding:20px; border-radius:0; }
+    .hero h1 { color:#000; text-shadow:none; }
+    .nav-tabs, .tracker, .btn, video, iframe { display:none; }
+    .section { box-shadow:none; break-inside:avoid; }
+    .collapse-content { display:block!important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>📝 康奈尔笔记法 v2.0</h1>
+  <div class="subtitle">带着课文 · 跟着视频 · 学着做笔记</div>
+  <div class="age-badge">🎯 适合小学 4~6 年级 · 语文 / 数学 / 科学</div>
+</div>
+
+<div class="container">
+
+<!-- ===== Navigation ===== -->
+<div class="nav-tabs" id="navTabs">
+  <button class="nav-tab active" onclick="scrollToSection('tutorial')">📖 什么是康奈尔笔记法</button>
+  <button class="nav-tab" onclick="scrollToSection('chinese')">📚 语文 · 草船借箭</button>
+  <button class="nav-tab" onclick="scrollToSection('math')">🔢 数学 · 分数除法</button>
+  <button class="nav-tab" onclick="scrollToSection('science')">🌱 科学 · 光合作用</button>
+  <button class="nav-tab" onclick="scrollToSection('chinese2')">📚 将相和</button>
+  <button class="nav-tab" onclick="scrollToSection('chinese3')">📚 少年闰土</button>
+  <button class="nav-tab" onclick="scrollToSection('chinese4')">📚 景阳冈</button>
+  <button class="nav-tab" onclick="scrollToSection('g7cn1')">📚 百草园</button>
+  <button class="nav-tab" onclick="scrollToSection('g7cn2')">📚 木兰诗</button>
+  <button class="nav-tab" onclick="scrollToSection('g7ma1')">🔢 一元一次方程</button>
+  <button class="nav-tab" onclick="scrollToSection('g7ma2')">🔢 平面坐标系</button>
+  <button class="nav-tab" onclick="scrollToSection('g7en1')">🔤 My name's Gina</button>
+  <button class="nav-tab" onclick="scrollToSection('g7en2')">🔤 How do you get to school</button>
+  <button class="nav-tab" onclick="scrollToSection('practice-all')">✏️ 动手练习</button>
+</div>
+
+<!-- ================================================================ -->
+<!-- TUTORIAL SECTION -->
+<!-- ================================================================ -->
+<div id="sec-tutorial">
+<div class="section">
+  <h2>🤔 康奈尔笔记法是什么？</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;">
+    <div>
+      <p style="font-size:16px;margin-bottom:10px;">
+        美国康奈尔大学<strong>沃尔特·鲍克教授</strong>1940年代发明——把一张纸分成三块，<strong style="color:var(--coral);">边听课边整理，复习一目了然</strong>。
+      </p>
+      <p style="font-size:14px;color:var(--text2);">
+        全世界从小学到大学都在用。不光记得多，关键是<strong>记得聪明</strong>——记笔记的同时就在消化知识！
+      </p>
+    </div>
+    <div class="cornell-diagram">
+      <div class="zone zone-cue"><span class="zone-label" style="top:4px;left:4px;">线索栏</span><div style="font-size:10px;color:#0D7377;">关键词<br>问题</div></div>
+      <div class="zone zone-note"><span class="zone-label" style="top:4px;right:4px;">笔记栏</span><div style="font-size:10px;color:#2D6ED0;">课堂笔记<br>要点记录</div></div>
+      <div class="zone zone-summary"><span class="zone-label" style="bottom:4px;left:50%;transform:translateX(-50%);">总结栏</span><div style="font-size:10px;color:#7C3AED;">一两句话总结</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🎯 五个步骤（5R法）</h2>
+  <ol class="step-list" style="margin-top:12px;">
+    <li><strong>📝 Record · 记录</strong>上课时在笔记栏记重点。关键词、短句、符号就行，不用写完整句子！</li>
+    <li><strong>🔑 Reduce · 简化</strong>下课后提炼成关键词/问题写在线索栏。比如"光合作用的条件？"</li>
+    <li><strong>🗣️ Recite · 复述</strong>遮住笔记栏，看线索栏用自己的话说出来。说不出来？回去再看看！</li>
+    <li><strong>💭 Reflect · 反思</strong>这和以前学的有什么联系？生活中哪里能用到？写在总结栏。</li>
+    <li><strong>🔄 Review · 复习</strong>每周花10分钟翻看旧笔记。间隔复习比考前突击记得牢10倍！</li>
+  </ol>
+</div>
+
+<div class="section">
+  <h2>👨‍👩‍👧 给家长的小贴士</h2>
+  <div class="example-grid">
+    <div class="example-card" style="cursor:default;"><div style="font-size:32px;">⏱️</div><div class="title">每天只要5分钟</div><div class="desc">放学后填线索栏+总结栏。这是精华——不填等于白记！</div></div>
+    <div class="example-card" style="cursor:default;"><div style="font-size:32px;">💬</div><div class="title">当"学生"考孩子</div><div class="desc">遮住笔记栏，让孩子看线索栏给你讲课。能讲清楚=真懂了。</div></div>
+    <div class="example-card" style="cursor:default;"><div style="font-size:32px;">🎉</div><div class="title">夸过程不夸结果</div><div class="desc">"你自己整理了线索栏，真棒！"比"笔记真整齐"更能养成好习惯。</div></div>
+    <div class="example-card" style="cursor:default;"><div style="font-size:32px;">📅</div><div class="title">周末10分钟</div><div class="desc">每周末翻看线索栏回忆。最省力的考前复习法！</div></div>
+  </div>
+</div>
+</div><!-- /tutorial -->
+
+<!-- ================================================================ -->
+<!-- CHINESE: 草船借箭 -->
+<!-- ================================================================ -->
+<div id="sec-chinese">
+<div class="section">
+  <h2>📚 语文 · 《草船借箭》</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">五年级下册第5课 · 罗贯中《三国演义》节选</p>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'cht-text')">📖 课文原文</button>
+    <button class="tab-btn" onclick="switchTab(this,'cht-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'cht-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'cht-practice')">✏️ 练习模板</button>
+  </div>
+
+  <!-- Panel 1: Text -->
+  <div class="tab-panel active" id="cht-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'cht-text-content')">
+      📖 课文原文（点击展开/收起）<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="cht-text-content">
+      <div class="text-content">
+<p>周瑜看到诸葛亮挺有才干，心里很妒忌。</p>
+<p>有一天，周瑜请诸葛亮商议军事，说："我们就要跟曹军交战。水上交战，用什么兵器最好？"诸葛亮说："用弓箭最好。"周瑜说："对，先生跟我想的一样。现在军中缺箭，想请先生负责赶造十万支。这是公事，希望先生不要推却。"诸葛亮说："都督委托，当然照办。不知道这十万支箭什么时候用？"周瑜问："十天造得好吗？"诸葛亮说："既然就要交战，十天造好，必然误了大事。"周瑜问："先生预计几天可以造好？"诸葛亮说："只要三天。"周瑜说："军情紧急，可不能开玩笑。"诸葛亮说："怎么敢跟都督开玩笑？我愿意立下军令状，三天造不好，甘受惩罚。"周瑜很高兴，叫诸葛亮当面立下军令状，又摆了酒席招待他。诸葛亮说："今天来不及了。从明天起，到第三天，请派五百个军士到江边来搬箭。"诸葛亮喝了几杯酒就走了。</p>
+<p>鲁肃对周瑜说："十万支箭，三天怎么造得成呢？诸葛亮说的是假话吧？"周瑜说："是他自己说的，我可没逼他。我得吩咐军匠们，叫他们故意迟延，造箭用的材料，不给他准备齐全。到时候造不成，定他的罪，他就没话可说了。你去探听探听，看他怎么打算，回来报告我。"</p>
+<p>鲁肃见了诸葛亮。诸葛亮说："三天之内要造十万支箭，得请你帮帮我的忙。"鲁肃说："都是你自找的，我怎么帮得了你？"诸葛亮说："你借给我二十条船，每条船上要三十名军士。船用青布幔子遮起来，还要一千多个草把子，排在船的两边。我自有妙用。第三天管保有十万支箭。不过不能让都督知道。他要是知道了，我的计划就完了。"</p>
+<p>鲁肃答应了。他不知道诸葛亮借船有什么用，回来报告周瑜，果然不提借船的事，只说诸葛亮不用竹子、翎毛、胶漆这些材料。周瑜疑惑起来，说："到了第三天，看他怎么办！"</p>
+<p>鲁肃私自拨了二十条快船，每条船上配三十名军士，照诸葛亮说的，布置好青布幔子和草把子，等诸葛亮调度。第一天，不见诸葛亮有什么动静；第二天，仍然不见诸葛亮有什么动静；直到第三天四更时候，诸葛亮秘密地把鲁肃请到船里。鲁肃问他："你叫我来做什么？"诸葛亮说："请你一起去取箭。"鲁肃问："哪里去取？"诸葛亮说："不用问，去了就知道。"诸葛亮吩咐把二十条船用绳索连接起来，朝北岸开去。</p>
+<p>这时候大雾漫天，江上连面对面都看不清。天还没亮，船已经靠近曹军的水寨。诸葛亮下令把船尾朝东，一字儿摆开，又叫船上的军士一边擂鼓，一边大声呐喊。鲁肃吃惊地说："如果曹兵出来，怎么办？"诸葛亮笑着说："雾这样大，曹操一定不敢派兵出来。我们只管饮酒取乐，天亮了就回去。"</p>
+<p>曹操听到鼓声和呐喊声，就下令说："江上雾很大，敌人忽然来攻，我们看不清虚实，不要轻易出动。只叫弓弩手朝他们射箭，不让他们近前。"他派人去旱寨调来六千名弓弩手，到江边支援水军。一万多名弓弩手一齐朝江中放箭，箭好像下雨一样。诸葛亮又下令把船掉过来，船头朝东，船尾朝西，仍旧擂鼓呐喊，逼近曹军水寨去受箭。</p>
+<p>天渐渐亮了，雾还没有散。这时候，船两边的草把子上都插满了箭。诸葛亮吩咐军士们齐声高喊："谢谢曹丞相的箭！"接着叫二十条船驶回南岸。曹操知道上了当，可是这边的船顺风顺水，已经飞一样地驶出二十多里，要追也来不及了。</p>
+<p>二十条船靠岸的时候，周瑜派来的五百个军士正好来到江边搬箭。每条船大约有五六千支箭，二十条船总共有十万多支。鲁肃见了周瑜，告诉他借箭的经过。周瑜长叹一声，说："诸葛亮神机妙算，我真比不上他！"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 2: Video -->
+  <div class="tab-panel" id="cht-video">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div class="video-label">🎬 课文动画完整版（6:37）</div>
+        <div class="video-container">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV1j8411G7KL&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div>
+        <div class="video-label">🎬 要点概述·学阅读方法（5:39）</div>
+        <div class="video-container">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV1ZwNje5Esv&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-title">💡 看视频小建议</div>
+      <ul>
+        <li>先看<strong>动画完整版</strong>，了解故事全貌（6分钟）</li>
+        <li>再看<strong>要点概述</strong>，学习阅读古典名著的方法（5分钟）</li>
+        <li>看完后，试试用康奈尔笔记法整理你学到的内容！</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Panel 3: Cornell Note -->
+  <div class="tab-panel" id="cht-note">
+    <p style="color:var(--text2);margin-bottom:10px;">这是《草船借箭》的康奈尔笔记示范——线索栏的问题对应笔记栏的内容👇</p>
+    <div class="note-preview">
+      <div class="np-cue">
+        <div class="cue-item">❓ 故事发生在什么时候？</div>
+        <div class="cue-item">❓ 主要人物有哪些？</div>
+        <div class="cue-item">❓ 诸葛亮用了什么计谋？</div>
+        <div class="cue-item">❓ 为什么选大雾天？</div>
+        <div class="cue-item">❓ 结果怎样？</div>
+        <div class="cue-item">❓ 用了什么写作手法？</div>
+        <div class="cue-item">❓ 文章的中心思想？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>三国时期，周瑜妒忌诸葛亮，故意刁难他三天造十万支箭</div>
+        <div class="note-line"><span class="bullet">▸</span>诸葛亮、周瑜、鲁肃、曹操</div>
+        <div class="note-line"><span class="bullet">▸</span>利用大雾天，开草把子船逼近曹营，擂鼓呐喊引诱曹军射箭</div>
+        <div class="note-line"><span class="bullet">▸</span>雾大看不清虚实，曹军不敢出战，只能射箭防御</div>
+        <div class="note-line"><span class="bullet">▸</span>成功"借"到十万多支箭，周瑜自叹不如："诸葛亮神机妙算，我真比不上他！"</div>
+        <div class="note-line"><span class="bullet">▸</span>对比手法：周瑜的妒忌小心眼 vs 诸葛亮的智慧从容</div>
+        <div class="note-line"><span class="bullet">▸</span>侧面描写：通过鲁肃的视角展现诸葛亮的胸有成竹</div>
+        <div class="note-line"><span class="bullet">▸</span>通过诸葛亮巧妙借箭的故事，表现了智慧胜过蛮力的道理，赞扬了诸葛亮的神机妙算</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>《草船借箭》讲述了诸葛亮利用大雾天巧妙"借"箭的故事。诸葛亮知己知彼（了解曹操多疑）、善用天时（大雾），体现了智慧比蛮力更强大。周瑜的妒忌反衬了诸葛亮的大智慧。
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-title">🔍 学习小窍门</div>
+      <ul>
+        <li>线索栏的问题 = 复习时的"考题"——遮住右边，看问题回答试试！</li>
+        <li>总结栏写自己的话——不要抄书，用自己的理解表达出来</li>
+        <li>把这篇课文的人物关系画个简单的箭头图贴在笔记旁边</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Panel 4: Practice -->
+  <div class="tab-panel" id="cht-practice">
+    <p style="color:var(--text2);margin-bottom:10px;">读完课文、看完视频后，试着自己做一份康奈尔笔记：</p>
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="提几个问题：&#10;比如：周瑜为什么为难诸葛亮？"></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录重点内容..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="用一两句话总结这篇课文..."></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('cht')">✅ 检查一下</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('cht')">🔄 清空</button>
+    </div>
+    <div id="feedback-cht" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div><!-- /chinese -->
+
+<!-- ================================================================ -->
+<!-- MATH: 分数除法 -->
+<!-- ================================================================ -->
+<div id="sec-math">
+<div class="section">
+  <h2>🔢 数学 · 分数除法</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">五年级下册 · "除以一个数等于乘以它的倒数"</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'mat-text')">📖 知识要点</button>
+    <button class="tab-btn" onclick="switchTab(this,'mat-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'mat-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'mat-practice')">✏️ 练习模板</button>
+  </div>
+
+  <div class="tab-panel active" id="mat-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'mat-text-content')">
+      📖 分数除法核心知识（点击展开/收起）<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="mat-text-content">
+      <div class="text-content" style="text-indent:0;">
+<h3>🔹 核心法则</h3>
+<p style="font-size:18px;text-align:center;background:rgba(255,107,107,0.1);padding:12px;border-radius:8px;">
+  <strong>除以一个数（0除外），等于乘以这个数的倒数。</strong>
+</p>
+
+<h3>🔹 公式表达</h3>
+<p style="text-align:center;font-size:17px;">a ÷ b/c = a × c/b</p>
+<p>例如：3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8</p>
+
+<h3>🔹 三步走</h3>
+<p>① 除号变乘号（÷ → ×）</p>
+<p>② 除数变倒数（分子分母颠倒）</p>
+<p>③ 按分数乘法计算</p>
+
+<h3>🔹 口诀</h3>
+<p style="text-align:center;background:rgba(78,205,196,0.12);padding:10px;border-radius:8px;">
+  <strong>"除号变乘号，除数变倒数"</strong>
+</p>
+
+<h3>🔹 三种情况</h3>
+<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;">
+  <tr style="background:rgba(77,150,255,0.08);"><td style="padding:8px;border:1px solid #ddd;">分数 ÷ 分数</td><td style="padding:8px;border:1px solid #ddd;">3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8</td></tr>
+  <tr><td style="padding:8px;border:1px solid #ddd;">整数 ÷ 分数</td><td style="padding:8px;border:1px solid #ddd;">6 ÷ 2/3 = 6 × 3/2 = 18/2 = 9</td></tr>
+  <tr style="background:rgba(77,150,255,0.08);"><td style="padding:8px;border:1px solid #ddd;">分数 ÷ 整数</td><td style="padding:8px;border:1px solid #ddd;">3/5 ÷ 2 = 3/5 × 1/2 = 3/10</td></tr>
+</table>
+
+<h3>🔹 易错提醒 ⚠️</h3>
+<p>• <strong>只有除数</strong>变倒数，被除数保持不变！</p>
+<p>• 整数也要看作分母为1的分数：5 = 5/1，倒数是 1/5</p>
+<p>• 结果是假分数要化简：15/8 = 1又7/8</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="mat-video">
+    <div class="video-label">🎬 五年级数学微课 · 分数与除法（3:14 · 1.7万播放）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1cK411c7zW&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 怎么用这个视频</div>
+      <ul>
+        <li>先看视频理解"除以分数 = 乘倒数"的道理（不只是背口诀！）</li>
+        <li>用画图法帮助理解：3/4 ÷ 2/5 = "3/4 里面有几个 2/5？"</li>
+        <li>看完后做3道练习题，用康奈尔笔记整理易错点</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="mat-note">
+    <div class="note-preview" style="height:380px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 核心法则？</div>
+        <div class="cue-item">❓ 口诀？</div>
+        <div class="cue-item">❓ 分数 ÷ 分数怎么算？</div>
+        <div class="cue-item">❓ 整数 ÷ 分数怎么算？</div>
+        <div class="cue-item">❓ 为什么这样做？</div>
+        <div class="cue-item">❓ 常见错误？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>除以一个数 = 乘以它的倒数</div>
+        <div class="note-line"><span class="bullet">▸</span>a ÷ b/c = a × c/b</div>
+        <div class="note-line"><span class="bullet">▸</span>"除号变乘号，除数变倒数"</div>
+        <div class="note-line"><span class="bullet">▸</span>3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8</div>
+        <div class="note-line"><span class="bullet">▸</span>6 ÷ 2/3 = 6 × 3/2 = 9</div>
+        <div class="note-line"><span class="bullet">▸</span>3/5 ÷ 2 = 3/5 × 1/2 = 3/10</div>
+        <div class="note-line"><span class="bullet">▸</span>分数除法的本质：一个数里面包含几个另一个数</div>
+        <div class="note-line"><span class="bullet">▸</span>⚠️ 只有除数变倒数！被除数不变</div>
+        <div class="note-line"><span class="bullet">▸</span>⚠️ 整数分母是1：5的倒数是1/5</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>分数除法的核心：除以一个数等于乘以它的倒数。三步走——除号变乘号、除数变倒数、分子分母分别相乘。最常犯的错误是把被除数也倒了！
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="mat-practice">
+    <p style="color:var(--text2);margin-bottom:12px;">
+      <strong>先练两道题，再做笔记：</strong><br>
+      ① 5/6 ÷ 3/4 = ？&nbsp;&nbsp;&nbsp; ② 4 ÷ 2/7 = ？
+    </p>
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="关键词/问题..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录法则、例题、易错点..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="一句话总结分数除法..."></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('mat')">✅ 检查一下</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('mat')">🔄 清空</button>
+    </div>
+    <div id="feedback-mat" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div><!-- /math -->
+
+<!-- ================================================================ -->
+<!-- SCIENCE: 光合作用 -->
+<!-- ================================================================ -->
+<div id="sec-science">
+<div class="section">
+  <h2>🌱 科学 · 植物的光合作用</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">四年级/五年级科学 · "植物如何自己做饭吃"</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'sci-text')">📖 知识要点</button>
+    <button class="tab-btn" onclick="switchTab(this,'sci-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'sci-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'sci-practice')">✏️ 练习模板</button>
+  </div>
+
+  <div class="tab-panel active" id="sci-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'sci-text-content')">
+      📖 光合作用核心知识（点击展开/收起）<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="sci-text-content">
+      <div class="text-content" style="text-indent:0;">
+<h3>🔹 光合作用是什么？</h3>
+<p style="background:rgba(107,203,119,0.1);padding:12px;border-radius:8px;">
+  光合作用是<strong>绿色植物</strong>利用<strong>光能</strong>，把<strong>二氧化碳和水</strong>转化成<strong>有机物（葡萄糖）和氧气</strong>的过程。简单说就是 —— 植物自己给自己"做饭"！
+</p>
+
+<h3>🔹 公式（很重要！）</h3>
+<p style="text-align:center;font-size:17px;">
+  <strong>二氧化碳 + 水 &nbsp;—<span style="color:var(--yellow);">光</span>→&nbsp; 葡萄糖 + 氧气</strong>
+</p>
+<p style="text-align:center;font-size:14px;">CO₂ + H₂O &nbsp;—光→&nbsp; C₆H₁₂O₆ + O₂</p>
+
+<h3>🔹 四个要素</h3>
+<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;">
+  <tr style="background:rgba(107,203,119,0.1);">
+    <td style="padding:8px;border:1px solid #ddd;font-weight:700;">条件</td>
+    <td style="padding:8px;border:1px solid #ddd;"><strong>光</strong>（阳光/灯光） + <strong>叶绿体</strong>（叶绿素）</td>
+  </tr>
+  <tr>
+    <td style="padding:8px;border:1px solid #ddd;font-weight:700;">原料</td>
+    <td style="padding:8px;border:1px solid #ddd;">二氧化碳（CO₂） + 水（H₂O）</td>
+  </tr>
+  <tr style="background:rgba(107,203,119,0.1);">
+    <td style="padding:8px;border:1px solid #ddd;font-weight:700;">产物</td>
+    <td style="padding:8px;border:1px solid #ddd;">葡萄糖（养分） + 氧气（O₂）</td>
+  </tr>
+  <tr>
+    <td style="padding:8px;border:1px solid #ddd;font-weight:700;">场所</td>
+    <td style="padding:8px;border:1px solid #ddd;">叶片中的<strong>叶绿体</strong></td>
+  </tr>
+</table>
+
+<h3>🔹 光合作用为什么重要？</h3>
+<p>① <strong>制造氧气</strong>——地球上大部分氧气来自植物的光合作用</p>
+<p>② <strong>制造养分</strong>——植物靠它生长，动物吃植物 → 食物链的基础</p>
+<p>③ <strong>吸收二氧化碳</strong>——减少温室气体，保护地球</p>
+
+<h3>🔹 验证实验</h3>
+<p>• <strong>淀粉实验：</strong>用碘液检测叶片，变蓝 = 有淀粉 → 证明进行了光合作用</p>
+<p>• <strong>氧气实验：</strong>水生植物（如金鱼藻）在光下产生气泡，用带火星的木条验证是氧气</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="sci-video">
+    <div class="video-label">🎬 细胞秘事 · 光合作用详解（10:00 · 11.6万播放）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1KwFje2EPF&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 怎么用这个视频</div>
+      <ul>
+        <li>这个视频做得非常生动！用动画展示光合作用的全过程</li>
+        <li>看完后试着画出光合作用的简图（太阳→叶子→氧气+养分）</li>
+        <li>用康奈尔笔记整理"条件、原料、产物、场所"四个关键点</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="sci-note">
+    <div class="note-preview" style="height:400px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 什么是光合作用？</div>
+        <div class="cue-item">❓ 条件是什么？</div>
+        <div class="cue-item">❓ 原料有哪些？</div>
+        <div class="cue-item">❓ 产生了什么？</div>
+        <div class="cue-item">❓ 在哪里进行？</div>
+        <div class="cue-item">❓ 为什么对地球重要？</div>
+        <div class="cue-item">❓ 怎么验证？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>绿色植物利用光能，把CO₂+H₂O变成葡萄糖+O₂</div>
+        <div class="note-line"><span class="bullet">▸</span>条件：光（阳光）+ 叶绿体（叶绿素）</div>
+        <div class="note-line"><span class="bullet">▸</span>原料：二氧化碳（CO₂）+ 水（H₂O）</div>
+        <div class="note-line"><span class="bullet">▸</span>产物：葡萄糖（C₆H₁₂O₆）+ 氧气（O₂）</div>
+        <div class="note-line"><span class="bullet">▸</span>公式：CO₂+H₂O —光→ 葡萄糖+O₂</div>
+        <div class="note-line"><span class="bullet">▸</span>场所：叶片细胞中的叶绿体</div>
+        <div class="note-line"><span class="bullet">▸</span>① 提供氧气（地球上大部分氧气来源）</div>
+        <div class="note-line"><span class="bullet">▸</span>② 食物链的基础（植物→动物→人类）</div>
+        <div class="note-line"><span class="bullet">▸</span>③ 吸收CO₂，减缓温室效应</div>
+        <div class="note-line"><span class="bullet">▸</span>验证：碘液检测淀粉（变蓝=有光合作用）</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>光合作用是植物利用光能，把二氧化碳和水变成葡萄糖和氧气的过程。四个关键词——条件（光+叶绿体）、原料（CO₂+H₂O）、产物（葡萄糖+O₂）、场所（叶绿体）。它不仅养活了植物自己，还是地球上大多数生命的能量来源！
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="sci-practice">
+    <p style="color:var(--text2);margin-bottom:12px;">学完光合作用，用康奈尔笔记整理关键知识点：</p>
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="例如：光合作用需要什么条件？"></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录光合作用的定义、公式、要素..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="总结光合作用为什么重要..."></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('sci')">✅ 检查一下</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('sci')">🔄 清空</button>
+    </div>
+    <div id="feedback-sci" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div><!-- /science -->
+
+<!-- ================================================================ -->
+<!-- CHINESE 2: 将相和 -->
+<!-- ================================================================ -->
+<div id="sec-chinese2">
+<div class="section">
+  <h2>📚 语文 · 《将相和》</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">五年级上册第6课 · 司马迁《史记》改编 · 三个经典故事</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'ch2-text')">📖 课文原文</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch2-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch2-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch2-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="ch2-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'ch2-text-content')">
+      📖 课文原文（点击展开/收起）<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="ch2-text-content">
+      <div class="text-content">
+<p>战国时候，秦国最强，常常进攻别的国家。</p>
+<p>有一回，赵王得了一件无价之宝，叫和氏璧。秦王知道了，就写一封信给赵王，说愿意拿十五座城换这块璧。</p>
+<p>赵王接到了信非常着急，立即召集大臣来商议。大家说秦王不过想把和氏璧骗到手罢了，不能上他的当，可是不答应，又怕他派兵来进攻。</p>
+<p>正在为难的时候，有人说有个叫蔺相如的人，勇敢机智，也许他能解决这个难题。</p>
+<p>赵王把蔺相如找来，问他该怎么办。</p>
+<p>蔺相如想了一会儿，说："我愿意带着和氏璧到秦国去。如果秦王真的拿十五座城来换，我就把璧交给他；如果他不肯交出十五座城，我一定把璧送回来。那时候秦国理屈，就没有动兵的理由了。"</p>
+<p>赵王和大臣们没有别的办法，只好派蔺相如带着和氏璧到秦国去。</p>
+<p>蔺相如到了秦国，进宫见了秦王，献上和氏璧。秦王双手捧住璧，一边看一边称赞，绝口不提十五座城的事。蔺相如看这情形，知道秦王没有拿城换璧的诚意，就上前一步，说："这块璧有点儿小毛病，让我指给您看。"秦王听他这么一说，就把和氏璧交给了蔺相如。蔺相如捧着璧，往后退了几步，靠着柱子站定。他理直气壮地说："我看您并不想交付十五座城。现在璧在我手里，您要是强逼我，我的脑袋和璧就一块儿撞碎在这柱子上！"说着，他举起和氏璧就要向柱子上撞。秦王怕他真的把璧撞碎了，连忙说一切都好商量，就叫人拿出地图，把允诺划归赵国的十五座城指给他看。蔺相如说和氏璧是无价之宝，要举行个隆重的典礼，他才肯交出来。秦王只好跟他约定了举行典礼的日期。</p>
+<p>蔺相如知道秦王丝毫没有拿城换璧的诚意，一回到宾馆，就叫手下人化了装，带着和氏璧抄小路先回赵国去了。到了举行典礼那一天，蔺相如进宫见了秦王，大大方方地说："和氏璧已经送回赵国去了。您如果有诚意的话，先把十五座城交给我国，我国马上派人把璧送来，决不失信。不然，您杀了我也没有用，天下的人都知道秦国是从来不讲信用的！"秦王没有办法，只得客客气气地把蔺相如送回赵国。</p>
+<p>这就是"完璧归赵"的故事。蔺相如立了功，赵王封他做上大夫。</p>
+<p>过了几年，秦王约赵王在渑池会见。赵王和大臣们商议说："去吧，怕有危险；不去吧，又显得太胆怯。"蔺相如认为对秦王不能示弱，还是去的好，赵王才决定动身，让蔺相如随行。大将军廉颇带着军队送他们到边界上，做好了抵御秦兵的准备。</p>
+<p>赵王到了渑池，会见了秦王。秦王要赵王鼓瑟。赵王不好推辞，鼓了一段。秦王就叫人记录下来，说在渑池会上，赵王为秦王鼓瑟。</p>
+<p>蔺相如看秦王这样侮辱赵王，生气极了。他走到秦王面前，说："请您为赵王击缶。"秦王拒绝了。蔺相如再要求，秦王还是拒绝。蔺相如说："您现在离我只有五步远。您不答应，我就跟您拼了！"秦王被逼得没法，只好敲了一下缶。蔺相如也叫人记录下来，说在渑池会上，秦王为赵王击缶。</p>
+<p>秦王没占到便宜。他知道廉颇已经在边境上做好了准备，不敢拿赵王怎么样，只好让赵王回去。</p>
+<p>蔺相如在渑池会上又立了功。赵王封蔺相如为上卿，职位比廉颇高。</p>
+<p>廉颇很不服气，他对别人说："我廉颇攻无不克，战无不胜，立下许多大功。他蔺相如有什么能耐，就靠一张嘴，反而爬到我头上去了。我碰见他，得给他个下不了台！"这话传到蔺相如耳朵里，蔺相如就请病假不上朝，免得跟廉颇见面。</p>
+<p>有一天，蔺相如坐车出去，远远看见廉颇骑着高头大马过来了，他赶紧叫车夫把车往回赶。蔺相如手下的人可看不顺眼了。他们说，蔺相如见了廉颇像老鼠见了猫似的，为什么要怕他呢！蔺相如对他们说："诸位请想一想，廉将军和秦王比，谁厉害？"他们说："当然秦王厉害！"蔺相如说："秦王我都不怕，会怕廉将军吗？大家知道，秦王不敢进攻我们赵国，就因为武有廉颇，文有蔺相如。如果我们俩闹不和，就会削弱赵国的力量，秦国必然乘机来打我们。我所以避着廉将军，为的是我们赵国啊！"</p>
+<p>蔺相如的话传到了廉颇的耳朵里。廉颇静下心来想了想，觉得自己为了争一口气，就不顾国家的利益，真不应该。于是，他脱下战袍，背上荆条，到蔺相如门上请罪。蔺相如见廉颇来负荆请罪，连忙热情地出来迎接。从此以后，他们俩成了好朋友，同心协力保卫赵国。</p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch2-video">
+    <div class="video-label">🎬 课文同步动画（1:35 · 1.4万播放）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1X441197Gd&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 怎么用这个视频</div>
+      <ul>
+        <li>课文由三个故事组成：<strong>完璧归赵 → 渑池之会 → 负荆请罪</strong></li>
+        <li>注意蔺相如的性格变化：从勇敢机智到以国家为重</li>
+        <li>廉颇的转变也是重点：从不服气到知错就改</li>
+        <li>看完后用康奈尔笔记整理三个故事的因果关系</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch2-note">
+    <div class="note-preview" style="height:460px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 课文由几个故事组成？</div>
+        <div class="cue-item">❓ 蔺相如的性格特点？</div>
+        <div class="cue-item">❓ 廉颇的性格特点？</div>
+        <div class="cue-item">❓ 完璧归赵的关键？</div>
+        <div class="cue-item">❓ 渑池之会谁赢了？</div>
+        <div class="cue-item">❓ 廉颇为什么负荆请罪？</div>
+        <div class="cue-item">❓ 中心思想？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>三个故事：完璧归赵 → 渑池之会 → 负荆请罪</div>
+        <div class="note-line"><span class="bullet">▸</span>蔺相如：勇敢机智（完璧归赵）、不畏强权（渑池之会）、以国家为重（避让廉颇）</div>
+        <div class="note-line"><span class="bullet">▸</span>廉颇：战功显赫、性格直率、知错就改（负荆请罪）</div>
+        <div class="note-line"><span class="bullet">▸</span>完璧归赵：蔺相如靠智慧和勇气保护了和氏璧</div>
+        <div class="note-line"><span class="bullet">▸</span>渑池之会：蔺相如维护赵国尊严，加上廉颇军事准备，秦国没占到便宜</div>
+        <div class="note-line"><span class="bullet">▸</span>蔺相如升官→廉颇不服→蔺相如避让→廉颇醒悟→负荆请罪</div>
+        <div class="note-line"><span class="bullet">▸</span>写作手法：对比（廉颇的直率 vs 蔺相如的深谋远虑）</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>《将相和》通过三个故事展示了"国家利益高于个人恩怨"的道理。蔺相如从勇敢出使到顾全大局，廉颇从居功自傲到负荆请罪——两人最终团结一致保卫赵国。
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch2-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="提炼三个故事的关键问题..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录人物特点和故事脉络..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="这篇课文告诉我们什么道理？"></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('ch2')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('ch2')">🔄 清空</button>
+    </div>
+    <div id="feedback-ch2" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- CHINESE 3: 少年闰土 -->
+<!-- ================================================================ -->
+<div id="sec-chinese3">
+<div class="section">
+  <h2>📚 语文 · 《少年闰土》</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">六年级上册第25课 · 鲁迅《故乡》节选</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'ch3-text')">📖 课文原文</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch3-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch3-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch3-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="ch3-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'ch3-text-content')">
+      📖 课文原文（点击展开/收起）<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="ch3-text-content">
+      <div class="text-content">
+<p>深蓝的天空中挂着一轮金黄的圆月，下面是海边的沙地，都种着一望无际的碧绿的西瓜。其间有一个十一二岁的少年，项带银圈，手捏一柄钢叉，向一匹猹尽力地刺去。那猹却将身一扭，反从他的胯下逃走了。</p>
+<p>这少年便是闰土。我认识他时，也不过十多岁，离现在将有三十年了；那时我的父亲还在世，家景也好，我正是一个少爷。那一年，我家是一件大祭祀的值年。这祭祀，说是三十多年才能轮到一回，所以很郑重。正月里供祖像，供品很多，祭器很讲究，拜的人也很多，祭器也很要防偷去。我家只有一个忙月，忙不过来，他便对父亲说，可以叫他的儿子闰土来管祭器的。</p>
+<p>我的父亲允许了；我也很高兴，因为我早听到闰土这名字，而且知道他和我仿佛年纪，闰月生的，五行缺土，所以他的父亲叫他闰土。他是能装弶捉小鸟雀的。</p>
+<p>我于是日日盼望新年，新年到，闰土也就到了。好容易到了年末，有一日，母亲告诉我，闰土来了，我便飞跑地去看。他正在厨房里，紫色的圆脸，头戴一顶小毡帽，颈上套一个明晃晃的银项圈，这可见他的父亲十分爱他，怕他死去，所以在神佛面前许下愿心，用圈子将他套住了。他见人很怕羞，只是不怕我，没有旁人的时候，便和我说话，于是不到半日，我们便熟识了。</p>
+<p>我们那时候不知道谈些什么，只记得闰土很高兴，说是上城之后，见了许多没有见过的东西。</p>
+<p>第二日，我便要他捕鸟。他说："这不能。须大雪下了才好。我们沙地上，下了雪，我扫出一块空地来，用短棒支起一个大竹匾，撒下秕谷，看鸟雀来吃时，我远远地将缚在棒上的绳子只一拉，那鸟雀就罩在竹匾下了。什么都有：稻鸡，角鸡，鹁鸪，蓝背……"</p>
+<p>我于是又很盼望下雪。</p>
+<p>闰土又对我说："现在太冷，你夏天到我们这里来。我们日里到海边捡贝壳去，红的绿的都有，鬼见怕也有，观音手也有。晚上我和爹管西瓜去，你也去。"</p>
+<p>"管贼吗？"</p>
+<p>"不是。走路的人口渴了摘一个瓜吃，我们这里是不算偷的。要管的是獾猪，刺猬，猹。月亮地下，你听，啦啦地响了，猹在咬瓜了。你便捏了胡叉，轻轻地走去……"</p>
+<p>我那时并不知道这所谓猹的是怎么一件东西——便是现在也没有知道——只是无端地觉得状如小狗而很凶猛。</p>
+<p>"它不咬人吗？"</p>
+<p>"有胡叉呢。走到了，看见猹了，你便刺。这畜生很伶俐，倒向你奔来，反从胯下窜了。它的皮毛是油一般的滑……"</p>
+<p>我素不知道天下有这许多新鲜事：海边有如许五色的贝壳；西瓜有这样危险的经历，我先前单知道它在水果店里出卖罢了。</p>
+<p>"我们沙地里，潮汛要来的时候，就有许多跳鱼儿只是跳，都有青蛙似的两个脚……"</p>
+<p>啊！闰土的心里有无穷无尽的希奇的事，都是我往常的朋友所不知道的。他们不知道一些事，闰土在海边时，他们都和我一样，只看见院子里高墙上的四角的天空。</p>
+<p>可惜正月过去了，闰土须回家里去。我急得大哭，他也躲到厨房里，哭着不肯出门，但终于被他父亲带走了。他后来还托他的父亲带给我一包贝壳和几支很好看的鸟毛，我也曾送他一两次东西，但从此没有再见面。</p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch3-video">
+    <div class="video-label">🎬 课文朗读+讲解（27:21 · 4611播放 · 廖老师）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1S84y1s794&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 怎么用这个视频</div>
+      <ul>
+        <li>这是鲁迅的作品，语言风格和白话文不同，先听朗读感受节奏</li>
+        <li>重点关注闰土讲的<strong>四件新鲜事</strong>：雪地捕鸟、海边拾贝、瓜地刺猹、潮汛看鱼</li>
+        <li>思考：为什么"我"觉得"院子里高墙上四角的天空"很狭小？</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch3-note">
+    <div class="note-preview" style="height:440px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 作者是谁？</div>
+        <div class="cue-item">❓ 闰土的外貌？</div>
+        <div class="cue-item">❓ 四件新鲜事？</div>
+        <div class="cue-item">❓ "我"是什么身份？</div>
+        <div class="cue-item">❓ 闰土的特点？</div>
+        <div class="cue-item">❓ "四角的天空"含义？</div>
+        <div class="cue-item">❓ 写作手法？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>作者：鲁迅，选自《故乡》</div>
+        <div class="note-line"><span class="bullet">▸</span>闰土外貌：紫色圆脸、小毡帽、银项圈</div>
+        <div class="note-line"><span class="bullet">▸</span>开篇描写：深蓝天空、金黄圆月、海边沙地、碧绿西瓜</div>
+        <div class="note-line"><span class="bullet">▸</span>四件新鲜事：①雪地捕鸟 ②海边拾贝 ③瓜地刺猹 ④潮汛看跳鱼</div>
+        <div class="note-line"><span class="bullet">▸</span>"我"是城里少爷，闰土是乡下少年</div>
+        <div class="note-line"><span class="bullet">▸</span>闰土性格：见多识广、聪明能干、活泼可爱、朴实自然</div>
+        <div class="note-line"><span class="bullet">▸</span>"四角的天空"=城市少爷生活单调狭窄</div>
+        <div class="note-line"><span class="bullet">▸</span>对比手法：城里"我"的孤陋寡闻 vs 乡下闰土的见多识广</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>《少年闰土》通过"我"的回忆，刻画了一个见多识广、聪明能干的乡下少年闰土。鲁迅用对比手法（城里少爷的狭窄生活 vs 闰土的自由天地），表达了对自由广阔生活的向往和对劳动人民的热爱。
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch3-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="闰土讲了哪些新鲜事？..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录闰土的外貌、性格、故事..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="作者想表达什么？"></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('ch3')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('ch3')">🔄 清空</button>
+    </div>
+    <div id="feedback-ch3" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- CHINESE 4: 景阳冈 -->
+<!-- ================================================================ -->
+<div id="sec-chinese4">
+<div class="section">
+  <h2>📚 语文 · 《景阳冈》</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">五年级下册第6课 · 施耐庵《水浒传》节选 · 武松打虎</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'ch4-text')">📖 课文原文（节选）</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch4-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch4-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'ch4-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="ch4-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'ch4-text-content')">
+      📖 课文原文（打虎段落节选，点击展开/收起）<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="ch4-text-content">
+      <div class="text-content">
+<p>武松在路上行了几日，来到阳谷县地面。此去离县治还远。当日晌午时分，走得肚中饥渴，望见前面有一个酒店，挑着一面招旗在门前，上头写着五个字道："三碗不过冈"。</p>
+<p>武松入到里面坐下，把梢棒倚了，叫道："主人家，快把酒来吃。"只见店主人把三只碗、一双箸、一碟热菜，放在武松面前，满满筛一碗酒来。武松拿起碗，一饮而尽，叫道："这酒好生有气力！主人家，有饱肚的买些吃酒？"酒家道："只有熟牛肉。"武松道："好的切二三斤来吃酒。"店家去里面切出二斤熟牛肉，做一大盘子将来，放在武松面前，随即再筛一碗酒。武松吃了道："好酒！"又筛下一碗。恰好吃了三碗酒，再也不来筛。</p>
+<p>武松敲着桌子叫道："主人家，怎的不来筛酒？"酒家道："客官要肉便添来。"武松道："我也要酒，也再切些肉来。"酒家道："肉便切来添与客官吃，酒却不添了。"武松道："却又作怪！"便问主人家道："你如何不肯卖酒与我吃？"酒家道："客官，你须见我门前招旗上面明明写道'三碗不过冈'。"武松道："怎地唤做三碗不过冈？"酒家道："俺家的酒，虽是村酒，却比老酒的滋味。但凡客人来我店中吃了三碗的，便醉了，过不得前面的山冈去。因此唤做'三碗不过冈'。若是过往客人到此，只吃三碗，更不再问。"武松笑道："原来恁地。我却吃了三碗，如何不醉？"酒家道："我这酒叫做'透瓶香'，又唤做'出门倒'。初入口时，醇浓好吃，少刻时便倒。"武松道："休要胡说！没地不还你钱，再筛三碗来我吃！"酒家见武松全然不动，又筛三碗。武松吃道："端的好酒！主人家，我吃一碗，还你一碗钱，只顾筛来。"酒家道："客官休只管要饮，这酒端的要醉倒人，没药医。"武松道："休得胡鸟说！便是你使蒙汗药在里面，我也有鼻子。"店家被他发话不过，一连又筛了三碗。武松道："肉便再把二斤来吃。"酒家又切了二斤熟牛肉，再筛了三碗酒。武松吃得口滑，只顾要吃，去身边取出些碎银子，叫道："主人家，你且来看我银子，还你酒肉钱够么？"酒家看了道："有余。还有些贴钱与你。"武松道："不要你贴钱。只将酒来筛。"酒家道："客官，你要吃酒时，还有五六碗酒哩！只怕你吃不得了。"武松道："就有五六碗多时，你尽数筛将来。"酒家道："你这条长汉，倘或醉倒了时，怎扶得你住？"武松答道："要你扶的，不算好汉。"酒家那里肯将酒来筛。武松焦燥道："我又不白吃你的！休要引老爷性发，通教你屋里粉碎！把你这鸟店子倒翻转来！"酒家道："这厮醉了，休惹他。"再筛了六碗酒与武松吃了。前后共吃了十八碗，绰了梢棒，立起身来道："我却又不曾醉！"走出门前来笑道："却不说'三碗不过冈'！"手提梢棒便走。</p>
+<p>……</p>
+<p>武松走了一阵，酒力发作，焦热起来。一只手提着梢棒，一只手把胸膛前袒开，踉踉跄跄，直奔过乱树林来。见一块光挞挞大青石，把那梢棒倚在一边，放翻身体，却待要睡，只见发起一阵狂风来。</p>
+<p>那一阵风过处，只听得乱树背后扑地一声响，跳出一只吊睛白额大虫来。武松见了，叫声："呵呀！"从青石上翻将下来，便拿那条梢棒在手里，闪在青石边。</p>
+<p>那个大虫又饥又渴，把两只爪在地下略按一按，和身望上一扑，从半空里撺将下来。武松被那一惊，酒都做冷汗出了。说时迟，那时快，武松见大虫扑来，只一闪，闪在大虫背后。那大虫背后看人最难，便把前爪搭在地下，把腰胯一掀，掀将起来。武松只一躲，躲在一边。大虫见掀他不着，吼一声，却似半天里起个霹雳，振得那山冈也动，把这铁棒也似虎尾倒竖起来，只一剪。武松却又闪在一边。</p>
+<p>原来那大虫拿人，只是一扑，一掀，一剪。三般提不着时，气性先自没了一半。那大虫又剪不着，再吼了一声，一兜兜将回来。武松见那大虫复翻身回来，双手轮起梢棒，尽平生气力，只一棒，从半空劈将下来。只听得一声响，簌簌地将那树连枝带叶劈脸打将下来。定睛看时，一棒劈不着大虫。原来慌了，正打在枯树上，把那条梢棒折做两截，只拿得一半在手里。</p>
+<p>那大虫咆哮，性发起来，翻身又只一扑，扑将来。武松又只一跳，却退了十步远。那大虫却好把两只前爪搭在武松面前。武松将半截棒丢在一边，两只手就势把大虫顶花皮揪住，一按按将下来。那只大虫急要挣扎，早没了气力。被武松尽气力纳定，那里肯放半点儿松宽。武松把只脚望大虫面门上、眼睛里，只顾乱踢。那大虫咆哮起来，把身底下扒起两堆黄泥，做了一个土坑。武松把那大虫嘴直按下黄泥坑里去。那大虫吃武松奈何得没了些气力。武松把左手紧紧地揪住顶花皮，偷出右手来，提起铁锤般大小拳头，尽平生之力，只顾打。打得五七十拳，那大虫眼里、口里、鼻子里、耳朵里都迸出鲜血来。那武松尽平昔神威，仗胸中武艺，半歇儿把大虫打做一堆，却似躺着一个锦布袋。</p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch4-video">
+    <div class="video-label">🎬 课文辅助视频（21:01 · 1.1万播放）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1mp4y1h7nf&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 怎么用这个视频</div>
+      <ul>
+        <li>先读课文，感受古代白话文的语言风格（"筛酒""梢棒""大虫"等）</li>
+        <li>看视频学习武松打虎的动作描写：老虎的"一扑、一掀、一剪" vs 武松的"三闪"</li>
+        <li>注意课文如何通过动作、语言、心理展现人物性格</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch4-note">
+    <div class="note-preview" style="height:440px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 出自哪部名著？</div>
+        <div class="cue-item">❓ "三碗不过冈"的含义？</div>
+        <div class="cue-item">❓ 武松的性格特点？</div>
+        <div class="cue-item">❓ 老虎的"三招"？</div>
+        <div class="cue-item">❓ 武松怎么应对？</div>
+        <div class="cue-item">❓ 打虎过程分几步？</div>
+        <div class="cue-item">❓ 写作特点？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>选自施耐庵《水浒传》，武松是梁山好汉之一</div>
+        <div class="note-line"><span class="bullet">▸</span>"三碗不过冈"：酒太烈，喝三碗就醉倒，过不了景阳冈</div>
+        <div class="note-line"><span class="bullet">▸</span>武松喝了十八碗酒，偏要过冈，可见其豪爽倔强</div>
+        <div class="note-line"><span class="bullet">▸</span>老虎三招：一扑、一掀、一剪</div>
+        <div class="note-line"><span class="bullet">▸</span>武松应对：一闪、一躲、又一闪（避开再反击）</div>
+        <div class="note-line"><span class="bullet">▸</span>打虎四步：闪避→棒劈（棒断）→ 拳打（揪住顶花皮）→ 打死</div>
+        <div class="note-line"><span class="bullet">▸</span>动作描写极其精彩：动词精准（闪、揪、按、踢、打）</div>
+        <div class="note-line"><span class="bullet">▸</span>人物形象：武松机智勇敢、武艺高强、临危不乱</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>《景阳冈》讲述了武松在景阳冈赤手空拳打死猛虎的故事。课文通过精彩的动作描写（老虎的"扑掀剪"+武松的"闪躲打"），塑造了武松机智勇敢、武艺高强的英雄形象，是《水浒传》最经典的片段之一。
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="ch4-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="武松是个什么样的人？打虎分几步？..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录人物特点和打虎过程..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="这篇课文最精彩的地方是？"></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('ch4')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('ch4')">🔄 清空</button>
+    </div>
+    <div id="feedback-ch4" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- GRADE 7: CHINESE 1 - 从百草园到三味书屋 -->
+<!-- ================================================================ -->
+<div id="sec-g7cn1">
+<div class="section">
+  <h2>📚 初一语文 · 《从百草园到三味书屋》</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">七年级上册第9课 · 鲁迅 散文</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'g7cn1-text')">📖 课文节选</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7cn1-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7cn1-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7cn1-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="g7cn1-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'g7cn1-text-content')">
+      📖 课文节选（点击展开/收起）<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="g7cn1-text-content">
+      <div class="text-content">
+<p>我家的后面有一个很大的园，相传叫作百草园。现在是早已并屋子一起卖给朱文公的子孙了，连那最末次的相见也已经隔了七八年，其中似乎确凿只有一些野草；但那时却是我的乐园。</p>
+<p>不必说碧绿的菜畦，光滑的石井栏，高大的皂荚树，紫红的桑椹；也不必说鸣蝉在树叶里长吟，肥胖的黄蜂伏在菜花上，轻捷的叫天子（云雀）忽然从草间直窜向云霄里去了。单是周围的短短的泥墙根一带，就有无限趣味。油蛉在这里低唱，蟋蟀们在这里弹琴。翻开断砖来，有时会遇见蜈蚣；还有斑蝥，倘若用手指按住它的脊梁，便会拍的一声，从后窍喷出一阵烟雾。何首乌藤和木莲藤缠络着，木莲有莲房一般的果实，何首乌有臃肿的根。有人说，何首乌根是有像人形的，吃了便可以成仙，我于是常常拔它起来，牵连不断地拔起来，也曾因此弄坏了泥墙，却从来没有见过有一块根像人样。如果不怕刺，还可以摘到覆盆子，像小珊瑚珠攒成的小球，又酸又甜，色味都比桑椹要好得远。</p>
+<p>……</p>
+<p>我不知道为什么家里的人要将我送进书塾里去了，而且还是全城中称为最严厉的书塾。也许是因为拔何首乌毁了泥墙罢，也许是因为将砖头抛到间壁的梁家去了罢，也许是因为站在石井栏上跳下来罢……都无从知道。总而言之：我将不能常到百草园了。Ade，我的蟋蟀们！Ade，我的覆盆子们和木莲们！</p>
+<p>出门向东，不上半里，走过一道石桥，便是我的先生的家了。从一扇黑油的竹门进去，第三间是书房。中间挂着一块扁道：三味书屋；扁下面是一幅画，画着一只很肥大的梅花鹿伏在古树下。没有孔子牌位，我们便对着那扁和鹿行礼。第一次算是拜孔子，第二次算是拜先生。</p>
+<p>……</p>
+<p>先生读书入神的时候，于我们是很相宜的。有几个便用纸糊的盔甲套在指甲上做戏。我是画画儿，用一种叫作"荆川纸"的，蒙在小说的绣像上一个个描下来，像习字时候的影写一样。读的书多起来，画的画也多起来；书没有读成，画的成绩却不少了，最成片段的是《荡寇志》和《西游记》的绣像，都有一大本。后来，因为要钱用，卖给一个有钱的同窗了。他的父亲是开锡箔店的；听说现在自己已经做了店主，而且快要升到绅士的地位了。这东西早已没有了罢。</p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7cn1-video">
+    <div class="video-label">🎬 周素颖老师公开课（42:23 · 3.9万播放）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1A4411f7sK&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 学习提示</div>
+      <ul>
+        <li>文章分两大部分：<strong>百草园</strong>（自由快乐的童年乐园）→ <strong>三味书屋</strong>（枯燥但偶有趣味的书塾生活）</li>
+        <li>注意"不必说……也不必说……单是……"这个句式——从整体到局部</li>
+        <li>鲁迅的童年和你有什么相似之处？哪些完全不同？</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7cn1-note">
+    <div class="note-preview" style="height:400px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 作者 / 出处？</div>
+        <div class="cue-item">❓ 两部分内容？</div>
+        <div class="cue-item">❓ 百草园写了什么？</div>
+        <div class="cue-item">❓ "不必说"句式作用？</div>
+        <div class="cue-item">❓ 三味书屋的特点？</div>
+        <div class="cue-item">❓ 中心思想？</div>
+        <div class="cue-item">❓ 写作特点？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>作者：鲁迅，选自《朝花夕拾》</div>
+        <div class="note-line"><span class="bullet">▸</span>两大部分：百草园（童年乐园）+ 三味书屋（书塾生活）</div>
+        <div class="note-line"><span class="bullet">▸</span>百草园：菜畦、石井栏、皂荚树、鸣蝉、黄蜂、叫天子、油蛉、蟋蟀、蜈蚣、斑蝥、何首乌、覆盆子</div>
+        <div class="note-line"><span class="bullet">▸</span>"不必说…也不必说…单是"=从概括到具体，由面到点</div>
+        <div class="note-line"><span class="bullet">▸</span>三味书屋：严厉的先生、枯燥的读书，但也有偷偷画画儿、做戏的乐趣</div>
+        <div class="note-line"><span class="bullet">▸</span>对比：百草园的自由快乐 vs 三味书屋的拘束</div>
+        <div class="note-line"><span class="bullet">▸</span>语言特点：生动形象（拟人、比喻）、富有童趣</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>《从百草园到三味书屋》是鲁迅回忆童年生活的散文。百草园的无限趣味与三味书屋的规矩束缚形成鲜明对比，表达了对自由快乐童年的怀念，也含蓄批评了封建教育对儿童天性的束缚。
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7cn1-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="百草园有哪些有趣的事物？..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录两部分内容和写作特点..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="作者想表达什么？"></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('g7cn1')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('g7cn1')">🔄 清空</button>
+    </div>
+    <div id="feedback-g7cn1" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- GRADE 7: CHINESE 2 - 木兰诗 -->
+<!-- ================================================================ -->
+<div id="sec-g7cn2">
+<div class="section">
+  <h2>📚 初一语文 · 《木兰诗》</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">七年级下册第9课 · 北朝乐府民歌</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'g7cn2-text')">📖 课文原文</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7cn2-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7cn2-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7cn2-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="g7cn2-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'g7cn2-text-content')">
+      📖 课文原文（点击展开/收起）<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="g7cn2-text-content">
+      <div class="text-content">
+<p>唧唧复唧唧，木兰当户织。不闻机杼声，唯闻女叹息。</p>
+<p>问女何所思，问女何所忆。女亦无所思，女亦无所忆。昨夜见军帖，可汗大点兵，军书十二卷，卷卷有爷名。阿爷无大儿，木兰无长兄，愿为市鞍马，从此替爷征。</p>
+<p>东市买骏马，西市买鞍鞯，南市买辔头，北市买长鞭。旦辞爷娘去，暮宿黄河边，不闻爷娘唤女声，但闻黄河流水鸣溅溅。旦辞黄河去，暮至黑山头，不闻爷娘唤女声，但闻燕山胡骑鸣啾啾。</p>
+<p>万里赴戎机，关山度若飞。朔气传金柝，寒光照铁衣。将军百战死，壮士十年归。</p>
+<p>归来见天子，天子坐明堂。策勋十二转，赏赐百千强。可汗问所欲，木兰不用尚书郎，愿驰千里足，送儿还故乡。</p>
+<p>爷娘闻女来，出郭相扶将；阿姊闻妹来，当户理红妆；小弟闻姊来，磨刀霍霍向猪羊。开我东阁门，坐我西阁床，脱我战时袍，著我旧时裳。当窗理云鬓，对镜帖花黄。出门看火伴，火伴皆惊忙：同行十二年，不知木兰是女郎。</p>
+<p>雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？</p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7cn2-video">
+    <div class="video-label">🎬 螺蛳古诗文·趣味讲解（5:20 · 20.1万播放）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1Ab411v7J7&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 学习提示</div>
+      <ul>
+        <li>这是<strong>北朝民歌</strong>，和唐诗不同——语言更质朴、有民歌风味</li>
+        <li>结构清晰：<strong>代父从军 → 征战沙场 → 凯旋辞官 → 回家团圆</strong></li>
+        <li>注意互文修辞："东市买骏马，西市买鞍鞯……"=四处奔波准备，不是真的分别去买</li>
+        <li>背诵全文是重点——用康奈尔笔记整理脉络会更轻松！</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7cn2-note">
+    <div class="note-preview" style="height:440px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 出处 / 体裁？</div>
+        <div class="cue-item">❓ 故事分几部分？</div>
+        <div class="cue-item">❓ 木兰的形象特点？</div>
+        <div class="cue-item">❓ 互文是什么意思？</div>
+        <div class="cue-item">❓ "扑朔迷离"出处？</div>
+        <div class="cue-item">❓ 名句有哪些？</div>
+        <div class="cue-item">❓ 中心思想？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>北朝乐府民歌，选自《乐府诗集》（郭茂倩编）</div>
+        <div class="note-line"><span class="bullet">▸</span>四部分：①代父从军 ②十年征战 ③凯旋辞官 ④回家团圆</div>
+        <div class="note-line"><span class="bullet">▸</span>木兰形象：孝顺（替父从军）、勇敢（十年征战）、淡泊名利（辞官回乡）、聪慧机敏</div>
+        <div class="note-line"><span class="bullet">▸</span>互文："东市买骏马…北市买长鞭"=四处奔波置办装备</div>
+        <div class="note-line"><span class="bullet">▸</span>"将军百战死，壮士十年归"=将军和壮士有的战死、有的归来</div>
+        <div class="note-line"><span class="bullet">▸</span>"扑朔迷离"=雄兔脚扑朔雌兔眼迷离→事物复杂难辨</div>
+        <div class="note-line"><span class="bullet">▸</span>"万里赴戎机，关山度若飞"——行军神速</div>
+        <div class="note-line"><span class="bullet">▸</span>"朔气传金柝，寒光照铁衣"——边塞苦寒</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>《木兰诗》塑造了一位女扮男装、代父从军的巾帼英雄形象。她既有孝顺勇敢的一面（替父出征、十年征战），又有女儿柔情的一面（"当窗理云鬓，对镜帖花黄"）。千百年来，木兰已成为中国文学中最动人的女性形象之一。
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7cn2-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="木兰诗分几段？每段讲什么？..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录修辞手法和名句..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="木兰是个怎样的人？"></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('g7cn2')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('g7cn2')">🔄 清空</button>
+    </div>
+    <div id="feedback-g7cn2" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- GRADE 7: MATH 1 - 一元一次方程 -->
+<!-- ================================================================ -->
+<div id="sec-g7ma1">
+<div class="section">
+  <h2>🔢 初一数学 · 一元一次方程</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">七年级上册第三章 · 方程思想的起点</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'g7ma1-text')">📖 知识要点</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7ma1-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7ma1-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7ma1-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="g7ma1-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'g7ma1-text-content')">
+      📖 一元一次方程核心知识<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="g7ma1-text-content">
+      <div class="text-content" style="text-indent:0;">
+<h3>🔹 什么是方程？</h3>
+<p>含有<strong>未知数</strong>的<strong>等式</strong>叫方程。例如：2x + 3 = 7</p>
+
+<h3>🔹 一元一次方程</h3>
+<p style="background:rgba(77,150,255,0.1);padding:12px;border-radius:8px;"><strong>一元</strong> = 只有一个未知数（如 x）<br><strong>一次</strong> = 未知数的最高次数是 1<br><strong>方程</strong> = 含有未知数的等式</p>
+
+<h3>🔹 解方程五步法</h3>
+<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;">
+<tr style="background:rgba(77,150,255,0.08);"><td style="padding:8px;border:1px solid #ddd;font-weight:700;width:80px;">① 去分母</td><td style="padding:8px;border:1px solid #ddd;">方程两边同乘各分母的最小公倍数</td></tr>
+<tr><td style="padding:8px;border:1px solid #ddd;font-weight:700;">② 去括号</td><td style="padding:8px;border:1px solid #ddd;">注意括号前是负号时各项变号</td></tr>
+<tr style="background:rgba(77,150,255,0.08);"><td style="padding:8px;border:1px solid #ddd;font-weight:700;">③ 移项</td><td style="padding:8px;border:1px solid #ddd;">移项要变号！未知数移到一边，常数移到另一边</td></tr>
+<tr><td style="padding:8px;border:1px solid #ddd;font-weight:700;">④ 合并</td><td style="padding:8px;border:1px solid #ddd;">合并同类项，化为 ax = b 的形式</td></tr>
+<tr style="background:rgba(77,150,255,0.08);"><td style="padding:8px;border:1px solid #ddd;font-weight:700;">⑤ 系数化1</td><td style="padding:8px;border:1px solid #ddd;">两边同除以 a，得 x = b/a</td></tr>
+</table>
+
+<h3>🔹 典型应用题类型</h3>
+<p>• <strong>行程问题：</strong>路程 = 速度 × 时间（相遇/追及/顺逆水）</p>
+<p>• <strong>工程问题：</strong>工作量 = 工作效率 × 时间</p>
+<p>• <strong>盈亏/销售问题：</strong>利润 = 售价 - 成本；利润率 = 利润/成本</p>
+<p>• <strong>数字问题：</strong>用未知数表示数位</p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7ma1-video">
+    <div class="video-label">🎬 一元一次方程·工程问题（18:33 · 4万播放）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1ta4y1W7Lq&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 学习提示</div>
+      <ul>
+        <li>关键是找到<strong>等量关系</strong>——"什么等于什么"</li>
+        <li>列方程的口诀：<strong>设→找→列→解→验→答</strong></li>
+        <li>常见陷阱：移项忘记变号！这是初学者最容易犯的错</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7ma1-note">
+    <div class="note-preview" style="height:420px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 什么叫一元一次方程？</div>
+        <div class="cue-item">❓ 解方程分几步？</div>
+        <div class="cue-item">❓ 移项要注意什么？</div>
+        <div class="cue-item">❓ 列方程的关键？</div>
+        <div class="cue-item">❓ 常见题型有哪些？</div>
+        <div class="cue-item">❓ 等式的性质？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>一元一次方程：只含一个未知数，未知数次数为1的整式方程</div>
+        <div class="note-line"><span class="bullet">▸</span>标准形式：ax + b = 0（a ≠ 0）</div>
+        <div class="note-line"><span class="bullet">▸</span>解方程五步：去分母→去括号→移项→合并→系数化1</div>
+        <div class="note-line"><span class="bullet">▸</span>移项必变号！从等号一边移到另一边，符号要变</div>
+        <div class="note-line"><span class="bullet">▸</span>等式性质1：两边加减同一个数，等式仍成立</div>
+        <div class="note-line"><span class="bullet">▸</span>等式性质2：两边乘除同一个非零数，等式仍成立</div>
+        <div class="note-line"><span class="bullet">▸</span>应用题：行程/工程/盈亏/数字/配套/分段计费</div>
+        <div class="note-line"><span class="bullet">▸</span>口诀：设→找（等量关系）→列→解→验→答</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>一元一次方程是初中代数的基石。核心就是用等式性质把方程变形为 x = 某数。解应用题的关键是找到等量关系——把文字描述的"什么等于什么"翻译成数学式子。移项变号是最容易出错的地方！
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7ma1-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="解方程有几步？移项规则？..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录解方程步骤和应用题类型..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="一元一次方程最重要的概念是？"></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('g7ma1')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('g7ma1')">🔄 清空</button>
+    </div>
+    <div id="feedback-g7ma1" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- GRADE 7: MATH 2 - 平面直角坐标系 -->
+<!-- ================================================================ -->
+<div id="sec-g7ma2">
+<div class="section">
+  <h2>🔢 初一数学 · 平面直角坐标系</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">七年级下册第七章 · 数形结合的开端</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'g7ma2-text')">📖 知识要点</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7ma2-video')">🎬 视频讲解</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7ma2-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7ma2-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="g7ma2-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'g7ma2-text-content')">
+      📖 平面直角坐标系核心知识<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="g7ma2-text-content">
+      <div class="text-content" style="text-indent:0;">
+<h3>🔹 什么是平面直角坐标系？</h3>
+<p>两条互相垂直、原点重合的数轴，组成平面直角坐标系。<strong>水平的叫 x 轴（横轴），竖直的叫 y 轴（纵轴）。</strong></p>
+
+<h3>🔹 四个象限</h3>
+<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;text-align:center;">
+<tr style="background:rgba(77,150,255,0.08);"><td style="padding:8px;border:1px solid #ddd;">第二象限</td><td style="padding:8px;border:1px solid #ddd;">第一象限</td></tr>
+<tr><td style="padding:8px;border:1px solid #ddd;">(- , +)</td><td style="padding:8px;border:1px solid #ddd;">(+ , +)</td></tr>
+<tr style="background:rgba(77,150,255,0.08);"><td style="padding:8px;border:1px solid #ddd;">第三象限</td><td style="padding:8px;border:1px solid #ddd;">第四象限</td></tr>
+<tr><td style="padding:8px;border:1px solid #ddd;">(- , -)</td><td style="padding:8px;border:1px solid #ddd;">(+ , -)</td></tr>
+</table>
+
+<h3>🔹 点的坐标 (x, y)</h3>
+<p>• x 轴上的点：y = 0</p>
+<p>• y 轴上的点：x = 0</p>
+<p>• 原点：O(0, 0)</p>
+<p>• 点到 x 轴距离 = |y|，点到 y 轴距离 = |x|</p>
+
+<h3>🔹 对称点</h3>
+<p>• 关于 x 轴对称：(x, y) → (x, -y)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;关于 y 轴对称：(x, y) → (-x, y)</p>
+<p>• 关于原点对称：(x, y) → (-x, -y)</p>
+
+<h3>🔹 用坐标表示平移</h3>
+<p>• 向右平移 a 个单位：(x, y) → (x+a, y)</p>
+<p>• 向左平移 a 个单位：(x, y) → (x-a, y)</p>
+<p>• 向上平移 b 个单位：(x, y) → (x, y+b)</p>
+<p>• 向下平移 b 个单位：(x, y) → (x, y-b)</p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7ma2-video">
+    <div class="video-label">🎬 7讲搞定平面直角坐标系（2:30:00 · 55.6万播放🔥）</div>
+    <div class="video-container">
+      <iframe src="https://player.bilibili.com/player.html?bvid=BV1xT411T7e5&page=1&high_quality=1&autoplay=0" allowfullscreen></iframe>
+    </div>
+    <div class="tip-box" style="margin-top:14px;">
+      <div class="tip-title">💡 学习提示</div>
+      <ul>
+        <li>这是<strong>55.6万播放</strong>的热门视频，讲的非常清楚！</li>
+        <li>坐标系是"<strong>数形结合</strong>"的起点——用数字表示位置</li>
+        <li>一、二、三、四象限的符号规律要烂熟于心</li>
+        <li>平移和对称是考试重点，多画图练习</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7ma2-note">
+    <div class="note-preview" style="height:400px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 什么是坐标系？</div>
+        <div class="cue-item">❓ 四个象限符号？</div>
+        <div class="cue-item">❓ 坐标轴上的点？</div>
+        <div class="cue-item">❓ 对称点规律？</div>
+        <div class="cue-item">❓ 平移规律？</div>
+        <div class="cue-item">❓ 点到坐标轴距离？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>两条垂直数轴：x轴（横）+ y轴（纵），交点=原点O(0,0)</div>
+        <div class="note-line"><span class="bullet">▸</span>四个象限（逆时针）：Ⅰ(+,+) Ⅱ(-,+) Ⅲ(-,-) Ⅳ(+,-)</div>
+        <div class="note-line"><span class="bullet">▸</span>x轴上：y=0；y轴上：x=0；原点：(0,0)</div>
+        <div class="note-line"><span class="bullet">▸</span>P(x,y)：到x轴距离=|y|；到y轴距离=|x|</div>
+        <div class="note-line"><span class="bullet">▸</span>关于x轴对称：(x,y)→(x,-y)；关于y轴：(x,y)→(-x,y)</div>
+        <div class="note-line"><span class="bullet">▸</span>关于原点对称：(x,y)→(-x,-y)</div>
+        <div class="note-line"><span class="bullet">▸</span>平移：左右变x（右+左-），上下变y（上+下-）</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>平面直角坐标系是用一对数字（坐标）精确表示平面上任意一点位置的工具。核心要掌握：四个象限符号规律、坐标轴上点的特征、对称和平移的坐标变化——这些都是用"数"来研究"形"的基础。
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7ma2-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏</div><textarea class="cue-area" placeholder="四个象限符号？点到轴距离？..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏</div><textarea class="note-area" placeholder="记录坐标系概念和变换规律..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏</div><textarea class="summary-area" placeholder="平面直角坐标系最重要的概念？"></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('g7ma2')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('g7ma2')">🔄 清空</button>
+    </div>
+    <div id="feedback-g7ma2" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- GRADE 7: ENGLISH 1 - My name's Gina -->
+<!-- ================================================================ -->
+<div id="sec-g7en1">
+<div class="section">
+  <h2>🔤 初一英语 · Unit 1 My name's Gina</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">七年级上册 Unit 1 · 自我介绍与问候</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'g7en1-text')">📖 课文对话</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7en1-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7en1-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="g7en1-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'g7en1-text-content')">
+      📖 重点句型与对话<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="g7en1-text-content">
+      <div class="text-content" style="text-indent:0;font-family:Georgia,serif;">
+<h3>🔹 Key Sentences 重点句型</h3>
+<p style="font-size:16px;"><strong>— What's your name?</strong></p>
+<p style="font-size:16px;"><strong>— My name is Gina. / I'm Gina.</strong></p>
+<p style="font-size:16px;"><strong>— Nice to meet you!</strong></p>
+<p style="font-size:16px;"><strong>— Nice to meet you, too.</strong></p>
+<p style="margin-top:12px;"><strong>— What's his name?</strong> → His name is Tom. / He's Tom.</p>
+<p><strong>— What's her name?</strong> → Her name is Mary. / She's Mary.</p>
+
+<h3>🔹 Grammar 语法要点</h3>
+<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;">
+<tr style="background:rgba(255,107,107,0.08);"><td style="padding:8px;border:1px solid #ddd;font-weight:700;">形容词性物主代词</td><td style="padding:8px;border:1px solid #ddd;">my 我的 | your 你的/你们的 | his 他的 | her 她的 | its 它的</td></tr>
+<tr><td style="padding:8px;border:1px solid #ddd;font-weight:700;">be动词 (am/is/are)</td><td style="padding:8px;border:1px solid #ddd;">I am → I'm | He/She/It is → He's/She's/It's | You/We/They are → You're/We're/They're</td></tr>
+<tr style="background:rgba(255,107,107,0.08);"><td style="padding:8px;border:1px solid #ddd;font-weight:700;">缩写规律</td><td style="padding:8px;border:1px solid #ddd;">what is → what's | name is → name's | I am → I'm | he is → he's</td></tr>
+</table>
+
+<h3>🔹 Numbers 0-9</h3>
+<p>zero, one, two, three, four, five, six, seven, eight, nine</p>
+<p>— <strong>What's your phone number?</strong> — <strong>It's 281-9176.</strong></p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7en1-note">
+    <div class="note-preview" style="height:420px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 怎么问名字？</div>
+        <div class="cue-item">❓ be动词有哪些？</div>
+        <div class="cue-item">❓ 物主代词？</div>
+        <div class="cue-item">❓ 怎么问电话号码？</div>
+        <div class="cue-item">❓ 初次见面说什么？</div>
+        <div class="cue-item">❓ 缩写规律？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>Q: What's your name? A: My name is... / I'm...</div>
+        <div class="note-line"><span class="bullet">▸</span>Q: What's his/her name? A: His/Her name is...</div>
+        <div class="note-line"><span class="bullet">▸</span>be动词：I→am, He/She/It→is, You/We/They→are</div>
+        <div class="note-line"><span class="bullet">▸</span>物主代词：my/your/his/her/its（后面要接名词）</div>
+        <div class="note-line"><span class="bullet">▸</span>phone number = 电话号码</div>
+        <div class="note-line"><span class="bullet">▸</span>Nice to meet you! → Nice to meet you, too.</div>
+        <div class="note-line"><span class="bullet">▸</span>缩写：what is→what's, I am→I'm, name is→name's</div>
+        <div class="note-line"><span class="bullet">▸</span>first name=名（Gina）, last name=姓（Green）</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>Unit 1 核心是自我介绍和问候。重点掌握 be 动词的三种形式（am/is/are）、形容词性物主代词（my/your/his/her）、以及缩写的使用。这是英语对话的起点——学会介绍自己和询问他人。
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7en1-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏 (Cue)</div><textarea class="cue-area" placeholder="Key questions: What's your name?..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏 (Notes)</div><textarea class="note-area" placeholder="Record grammar rules and vocabulary..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏 (Summary)</div><textarea class="summary-area" placeholder="Summarize what you learned in this unit..."></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('g7en1')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('g7en1')">🔄 清空</button>
+    </div>
+    <div id="feedback-g7en1" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- GRADE 7: ENGLISH 2 - How do you get to school -->
+<!-- ================================================================ -->
+<div id="sec-g7en2">
+<div class="section">
+  <h2>🔤 初一英语 · Unit 3 How do you get to school?</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">七年级下册 Unit 3 · 交通方式与出行</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'g7en2-text')">📖 课文要点</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7en2-note')">📝 康奈尔笔记示范</button>
+    <button class="tab-btn" onclick="switchTab(this,'g7en2-practice')">✏️ 练习模板</button>
+  </div>
+  <div class="tab-panel active" id="g7en2-text">
+    <button class="collapse-btn open" onclick="toggleCollapse(this,'g7en2-text-content')">
+      📖 重点句型与语法<span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content open" id="g7en2-text-content">
+      <div class="text-content" style="text-indent:0;font-family:Georgia,serif;">
+<h3>🔹 Key Sentences 重点句型</h3>
+<p style="font-size:16px;"><strong>— How do you get to school?</strong></p>
+<p style="font-size:16px;"><strong>— I ride my bike. / I take the bus. / I walk.</strong></p>
+<p style="margin-top:12px;"><strong>— How long does it take?</strong> → It takes about 15 minutes.</p>
+<p><strong>— How far is it from your home to school?</strong> → It's about 2 kilometers.</p>
+
+<h3>🔹 Transportation 交通方式</h3>
+<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;">
+<tr style="background:rgba(107,203,119,0.08);"><td style="padding:8px;border:1px solid #ddd;font-weight:700;">by + 交通工具</td><td style="padding:8px;border:1px solid #ddd;">by bus / by bike / by car / by train / by subway / by boat</td></tr>
+<tr><td style="padding:8px;border:1px solid #ddd;font-weight:700;">take + 交通工具</td><td style="padding:8px;border:1px solid #ddd;">take the bus / take the subway / take a taxi</td></tr>
+<tr style="background:rgba(107,203,119,0.08);"><td style="padding:8px;border:1px solid #ddd;font-weight:700;">动词</td><td style="padding:8px;border:1px solid #ddd;">walk = on foot | ride a bike | drive a car</td></tr>
+</table>
+
+<h3>🔹 数字与时间表达</h3>
+<p>• <strong>数字：</strong>hundred (百), thousand (千)</p>
+<p>• <strong>How long...</strong> 问时长 → <strong>It takes + 时间</strong></p>
+<p>• <strong>How far...</strong> 问距离 → <strong>It's + 距离 + (away)</strong></p>
+
+<h3>🔹 课文阅读（Crossing the River to School）</h3>
+<p>For many students in a small village in China, it is difficult to get to school. There is a big river between their school and the village. There is no bridge and the river runs too quickly for boats. So the students go on a ropeway to cross the river to school.</p>
+<p>One 11-year-old boy, Liangliang, crosses the river every school day. He is not afraid. "I love to play with my classmates. And I love my teacher. He's like a father to me."</p>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7en2-note">
+    <div class="note-preview" style="height:420px;">
+      <div class="np-cue">
+        <div class="cue-item">❓ 怎么问交通方式？</div>
+        <div class="cue-item">❓ 怎么问时间/距离？</div>
+        <div class="cue-item">❓ by和take的区别？</div>
+        <div class="cue-item">❓ ropeway是什么？</div>
+        <div class="cue-item">❓ 阅读课文讲什么？</div>
+        <div class="cue-item">❓ 关键词汇？</div>
+      </div>
+      <div class="np-note">
+        <div class="note-line"><span class="bullet">▸</span>Q: How do you get to school? A: I take the bus / ride my bike / walk.</div>
+        <div class="note-line"><span class="bullet">▸</span>Q: How long does it take? A: It takes about 15 minutes.</div>
+        <div class="note-line"><span class="bullet">▸</span>Q: How far is it? A: It's about 2 kilometers.</div>
+        <div class="note-line"><span class="bullet">▸</span>by bus = 坐公交（介词短语）| take the bus = 坐公交（动词短语）</div>
+        <div class="note-line"><span class="bullet">▸</span>ropeway = 索道 | cross the river = 过河 | bridge = 桥</div>
+        <div class="note-line"><span class="bullet">▸</span>village = 村庄 | difficult = 困难的 | afraid = 害怕的</div>
+        <div class="note-line"><span class="bullet">▸</span>He's like a father to me.= 他就像我的父亲一样</div>
+        <div class="note-line"><span class="bullet">▸</span>数字：hundred(百) thousand(千) kilometer(公里)</div>
+      </div>
+      <div class="np-summary">
+        <strong style="color:#7C3AED;">💡 总结：</strong>Unit 3 主题是交通出行。核心句型三个：How do you get to...（方式）、How long...（时长）、How far...（距离）。注意 by + 交通工具 和 take + the + 交通工具 的区别。阅读部分了解中国偏远山区学生坐索道上学的故事。
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="g7en2-practice">
+    <div class="cornell-editor">
+      <div><div class="zone-title-p">🔑 线索栏 (Cue)</div><textarea class="cue-area" placeholder="Key questions: How do you get to...?..."></textarea></div>
+      <div><div class="zone-title-p">📋 笔记栏 (Notes)</div><textarea class="note-area" placeholder="Record transportation vocabulary and grammar..."></textarea></div>
+      <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏 (Summary)</div><textarea class="summary-area" placeholder="Summarize the key points of this unit..."></textarea></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="checkPracticeBox('g7en2')">✅ 检查</button>
+      <button class="btn btn-secondary" onclick="clearPracticeBox('g7en2')">🔄 清空</button>
+    </div>
+    <div id="feedback-g7en2" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- ALL PRACTICE -->
+<!-- ================================================================ -->
+<div id="sec-practice-all">
+<div class="section">
+  <h2>✏️ 自由练习区</h2>
+  <p style="color:var(--text2);margin-bottom:14px;">用你今天学的任何内容来练习康奈尔笔记法！</p>
+  <div class="cornell-editor">
+    <div><div class="zone-title-p">🔑 线索栏（关键词/问题）</div><textarea class="cue-area" placeholder="提炼关键词或提出复习问题..."></textarea></div>
+    <div><div class="zone-title-p">📋 笔记栏（课堂笔记）</div><textarea class="note-area" placeholder="记录知识点..."></textarea></div>
+    <div style="grid-column:1/-1;"><div class="zone-title-p">💡 总结栏（一到两句话）</div><textarea class="summary-area" placeholder="用自己的话总结..."></textarea></div>
+  </div>
+  <div style="margin-top:12px;display:flex;gap:8px;">
+    <button class="btn btn-primary" onclick="checkPracticeBox('free')">✅ 检查</button>
+    <button class="btn btn-secondary" onclick="clearPracticeBox('free')">🔄 清空</button>
+  </div>
+  <div id="feedback-free" style="margin-top:8px;font-weight:600;font-size:14px;"></div>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- PRINT & TRACKER -->
+<!-- ================================================================ -->
+<div class="section">
+  <h2>🖨️ 打印模板 + 学习进度</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+    <div>
+      <p style="font-weight:700;margin-bottom:8px;">📏 A4 康奈尔笔记纸</p>
+      <button class="btn btn-primary" onclick="printTemplate('lined')" style="margin-right:8px;">带线条版</button>
+      <button class="btn btn-outline" onclick="printTemplate('blank')">空白版</button>
+      <p style="font-size:12px;color:var(--text2);margin-top:8px;">打印设置：A4纸 · 纵向 · 边距"最小"</p>
+    </div>
+    <div style="text-align:center;">
+      <p style="font-weight:700;margin-bottom:8px;">🏆 学习进度（点击标记）</p>
+      <div class="tracker" id="tracker">
+        <div class="tracker-dot" onclick="toggleStep(0)" title="了解概念">1</div>
+        <div class="tracker-dot" onclick="toggleStep(1)" title="5R步骤">2</div>
+        <div class="tracker-dot" onclick="toggleStep(2)" title="草船借箭">3</div>
+        <div class="tracker-dot" onclick="toggleStep(3)" title="将相和">4</div>
+        <div class="tracker-dot" onclick="toggleStep(4)" title="少年闰土">5</div>
+        <div class="tracker-dot" onclick="toggleStep(5)" title="景阳冈">6</div>
+        <div class="tracker-dot" onclick="toggleStep(6)" title="分数除法">7</div>
+        <div class="tracker-dot" onclick="toggleStep(7)" title="光合作用">8</div>
+        <div class="tracker-dot" onclick="toggleStep(8)" title="百草园">9</div>
+        <div class="tracker-dot" onclick="toggleStep(9)" title="木兰诗">10</div>
+        <div class="tracker-dot" onclick="toggleStep(10)" title="一元一次方程">11</div>
+        <div class="tracker-dot" onclick="toggleStep(11)" title="平面坐标系">12</div>
+        <div class="tracker-dot" onclick="toggleStep(12)" title="Gina">13</div>
+        <div class="tracker-dot" onclick="toggleStep(13)" title="Get to school">14</div>
+      </div>
+      <p id="progress-msg" style="margin-top:10px;font-size:13px;color:var(--text2);"></p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  🎒 康奈尔笔记法 v2.0 · 带着课文学习 · 和爸爸妈妈一起学更有效！
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ===== Tab switching =====
+function switchTab(btn, panelId) {
+  const section = btn.closest('.section');
+  section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById(panelId);
+  if (panel) panel.classList.add('active');
+}
+
+// ===== Collapsible =====
+function toggleCollapse(btn, contentId) {
+  btn.classList.toggle('open');
+  const content = document.getElementById(contentId);
+  content.classList.toggle('open');
+}
+
+// ===== Scroll navigation =====
+function scrollToSection(id) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const target = document.getElementById('sec-' + id);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Highlight the correct nav tab
+    const tabs = document.querySelectorAll('.nav-tab');
+    const sections = ['tutorial','chinese','math','science','chinese2','chinese3','chinese4','g7cn1','g7cn2','g7ma1','g7ma2','g7en1','g7en2','practice-all'];
+    const idx = sections.indexOf(id);
+    if (idx >= 0 && tabs[idx]) tabs[idx].classList.add('active');
+  }
+}
+
+// Update nav tab highlights on scroll
+const sectionIds = ['sec-tutorial','sec-chinese','sec-math','sec-science','sec-chinese2','sec-chinese3','sec-chinese4','sec-g7cn1','sec-g7cn2','sec-g7ma1','sec-g7ma2','sec-g7en1','sec-g7en2','sec-practice-all'];
+const navSections = ['tutorial','chinese','math','science','practice-all'];
+
+window.addEventListener('scroll', function() {
+  const scrollPos = window.scrollY + 120;
+  let current = 0;
+  sectionIds.forEach((sid, i) => {
+    const el = document.getElementById(sid);
+    if (el && el.offsetTop <= scrollPos) current = i;
+  });
+  document.querySelectorAll('.nav-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === current);
+  });
+});
+
+// ===== Practice check =====
+function getPracticeBoxes(prefix) {
+  const panel = document.getElementById(prefix + '-practice') ||
+                document.getElementById(prefix + '-text')?.closest('.section')?.querySelector('.tab-panel[id$="practice"]') ||
+                document.querySelector('[id$="practice"]:not([style*="display: none"])');
+  const section = document.getElementById('sec-' + prefix) ||
+                  document.getElementById('sec-practice-all');
+  if (!section) return null;
+  return {
+    cue: section.querySelector('.cue-area'),
+    note: section.querySelector('.note-area'),
+    summary: section.querySelector('.summary-area'),
+    feedback: document.getElementById('feedback-' + prefix)
+  };
+}
+
+function checkPracticeBox(prefix) {
+  const boxes = getPracticeBoxes(prefix);
+  if (!boxes) return;
+  const {cue, note, summary, feedback} = boxes;
+  if (!cue || !note || !summary || !feedback) return;
+
+  const c=v=cue.value.trim(), n=note.value.trim(), s=summary.value.trim();
+  if (!c && !n && !s) { feedback.innerHTML = '😅 三个区域都是空的哦，先写点什么吧！'; feedback.style.color = '#D63031'; return; }
+  if (!n) { feedback.innerHTML = '📋 笔记栏是空的？先记下重点吧！'; feedback.style.color = '#E17055'; return; }
+  if (!c && !s) { feedback.innerHTML = '👍 笔记栏写得不错！线索栏和总结栏是复习关键，试试补上？'; feedback.style.color = '#F0C000'; }
+  else if (!c) { feedback.innerHTML = '🔑 还差线索栏！提炼几个关键词或问题吧~'; feedback.style.color = '#E17055'; }
+  else if (!s) { feedback.innerHTML = '💡 还差总结！用一两句话说说学到了什么。'; feedback.style.color = '#E17055'; }
+  else { feedback.innerHTML = '🎉 太棒了！三个区域都填好了！'; feedback.style.color = '#2D8A3E'; }
+}
+
+function clearPracticeBox(prefix) {
+  const boxes = getPracticeBoxes(prefix);
+  if (!boxes) return;
+  boxes.cue.value = '';
+  boxes.note.value = '';
+  boxes.summary.value = '';
+  if (boxes.feedback) boxes.feedback.innerHTML = '';
+}
+
+// ===== Print Template =====
+function printTemplate(type) {
+  const lined = type === 'lined';
+  const win = window.open('', '_blank', 'width=800,height=600');
+  const linesHTML = lined ? Array.from({length:17}, (_,i) => {
+    const y = 80 + i * 32;
+    return `<line x1="200" y1="${y}" x2="760" y2="${y}" stroke="#ccc" stroke-width="0.8"/>`;
+  }).join('\n') : '';
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>康奈尔笔记模板</title>
+    <style>@page{size:A4;margin:10mm}body{margin:0;display:flex;justify-content:center}svg{width:100%;max-width:210mm;height:auto}</style></head><body>
+    <svg viewBox="0 0 800 1050" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="800" height="50" fill="#4ECDC4" rx="6"/>
+      <text x="400" y="33" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="sans-serif">康奈尔笔记</text>
+      <text x="10" y="72" font-size="11" fill="#888" font-family="sans-serif">科目：__________  日期：__________</text>
+      <rect x="0" y="80" width="195" height="${lined?640:650}" fill="rgba(78,205,196,0.08)" stroke="#4ECDC4" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="97" y="100" text-anchor="middle" font-size="13" fill="#0D7377" font-weight="bold" font-family="sans-serif">🔑 线索栏</text>
+      <rect x="200" y="80" width="600" height="${lined?640:650}" fill="rgba(77,150,255,0.04)" stroke="#4D96FF" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="500" y="100" text-anchor="middle" font-size="13" fill="#2D6ED0" font-weight="bold" font-family="sans-serif">📋 笔记栏</text>
+      ${linesHTML}
+      <rect x="0" y="${lined?720:730}" width="800" height="130" fill="rgba(167,139,250,0.08)" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="400" y="${lined?745:755}" text-anchor="middle" font-size="13" fill="#7C3AED" font-weight="bold" font-family="sans-serif">💡 总结栏</text>
+      ${lined ? Array.from({length:3}, (_,i) => `<line x1="0" y1="${760+i*32}" x2="800" y2="${760+i*32}" stroke="#ccc" stroke-width="0.8"/>`).join('\n') : ''}
+    </svg>
+    <p style="text-align:center;color:#aaa;font-family:sans-serif;font-size:12px;margin-top:10px;">打印设置：A4纸 · 纵向 · 边距选"最小"</p></body></html>`);
+  win.document.close();
+  setTimeout(() => win.print(), 500);
+}
+
+// ===== Progress Tracker =====
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem('cornell-progress-v2')) || [false,false,false,false,false,false,false,false,false,false,false,false,false,false]; }
+  catch(e) { return [false,false,false,false,false,false,false,false,false,false,false,false,false,false]; }
+}
+function saveProgress(arr) { try { localStorage.setItem('cornell-progress-v2', JSON.stringify(arr)); } catch(e) {} }
+
+function renderTracker() {
+  const progress = loadProgress();
+  document.querySelectorAll('.tracker-dot').forEach((dot, i) => {
+    if (progress[i]) dot.classList.add('done'); else dot.classList.remove('done');
+  });
+  const done = progress.filter(Boolean).length;
+  const msg = document.getElementById('progress-msg');
+  if (done === 0) msg.textContent = '👆 点击圆圈标记学完的步骤';
+  else if (done < 6) msg.textContent = `🎯 已完成 ${done}/6 步，加油！`;
+  else msg.textContent = '🏆 恭喜！你已经掌握了康奈尔笔记法！';
+}
+function toggleStep(i) {
+  const progress = loadProgress();
+  progress[i] = !progress[i];
+  saveProgress(progress);
+  renderTracker();
+}
+renderTracker();
+</script>
+
+</body>
+</html>
