@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>康奈尔笔记法 · 优秀范例参考集</title>
+<style>
+  :root{--bg:#FFF8F0;--card:#FFF;--text:#2D3436;--text2:#636E72;--border:#E8E0D8;--coral:#FF6B6B;--teal:#4ECDC4;--yellow:#FFE66D;--purple:#A78BFA;--green:#6BCB77;--blue:#4D96FF}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+  .container{max-width:960px;margin:0 auto;padding:16px}
+  .hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:36px 20px 30px;text-align:center;border-radius:0 0 30px 30px;margin-bottom:20px}
+  .hero h1{font-size:28px;color:#fff;font-weight:800}
+  .hero .sub{font-size:15px;color:rgba(255,255,255,0.8);margin-top:4px}
+
+  .section{background:var(--card);border-radius:16px;padding:24px;margin-bottom:18px;border:2px solid var(--border)}
+  .section h2{font-size:22px;margin-bottom:14px}
+  .section h3{font-size:17px;margin:14px 0 8px;color:var(--blue)}
+
+  /* Cornell Note Demo */
+  .note-demo{border:2px solid #333;border-radius:8px;overflow:hidden;margin:12px 0;display:grid;grid-template-columns:1fr 3fr;grid-template-rows:1fr auto;font-size:13px;line-height:1.6;background:#fff}
+  .note-demo .cue-col{padding:12px 10px;background:rgba(78,205,196,0.08);border-right:2px dashed #4ECDC4}
+  .note-demo .note-col{padding:12px 14px;background:rgba(77,150,255,0.03)}
+  .note-demo .sum-col{padding:10px 14px;background:rgba(167,139,250,0.06);border-top:2px dashed #A78BFA;grid-column:1/-1}
+  .cue-col .q{font-weight:600;color:#0D7377;margin-bottom:6px;font-size:12px}
+  .note-col .li{margin-bottom:4px;display:flex;gap:4px}
+  .note-col .b{color:var(--blue);flex-shrink:0}
+  .sum-col strong{color:#7C3AED}
+
+  /* Rating */
+  .stars{color:#F0C000;font-size:16px;letter-spacing:2px}
+
+  /* Tabs */
+  .tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+  .tab-btn{padding:7px 14px;border:2px solid var(--border);border-radius:16px;cursor:pointer;font-weight:600;font-size:13px;background:#fff;font-family:inherit;transition:all .2s}
+  .tab-btn.active{background:var(--coral);color:#fff;border-color:var(--coral)}
+  .tab-panel{display:none}.tab-panel.active{display:block}
+
+  /* Comparison */
+  .comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  @media(max-width:700px){.comparison{grid-template-columns:1fr}.note-demo{grid-template-columns:1fr}.cue-col{border-right:none;border-bottom:2px dashed #4ECDC4}}
+
+  .bad{background:rgba(255,107,107,0.06);border:2px solid rgba(255,107,107,0.3);border-radius:10px;padding:14px}
+  .good{background:rgba(107,203,119,0.06);border:2px solid rgba(107,203,119,0.3);border-radius:10px;padding:14px}
+  .bad h4{color:#D63031}.good h4{color:#2D8A3E}
+
+  .tip-box{background:rgba(255,230,109,0.12);border:2px solid var(--yellow);border-radius:12px;padding:16px;margin:12px 0}
+  .tip-box ul{padding-left:18px}
+  .tip-box li{margin-bottom:5px;font-size:14px}
+
+  .video-card{border:2px solid var(--border);border-radius:12px;padding:14px;margin:8px 0;display:flex;align-items:center;gap:12px}
+  .video-card:hover{background:#fafafa}
+  .video-card .play-btn{width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+  .video-card .vtitle{font-weight:700;font-size:14px}
+  .video-card .vmeta{font-size:12px;color:var(--text2)}
+
+  .level-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700}
+  .lvl-beginner{background:rgba(78,205,196,0.2);color:#0D7377}
+  .lvl-intermediate{background:rgba(77,150,255,0.15);color:#2D6ED0}
+  .lvl-advanced{background:rgba(167,139,250,0.15);color:#7C3AED}
+
+  .checklist li{list-style:none;padding:4px 0;font-size:14px}
+  .checklist li::before{content:'✅ ';margin-right:4px}
+
+  @media print{body{background:#fff}.section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>📝 康奈尔笔记法 · 优秀范例参考集</h1>
+  <div class="sub">小学高年级 & 初中适用 · 从入门到进阶的真实范例</div>
+</div>
+
+<div class="container">
+
+<!-- ===== 概述 ===== -->
+<div class="section">
+  <h2>📋 什么样的康奈尔笔记才算"好"？</h2>
+  <p style="color:var(--text2);margin-bottom:12px;">
+    网上（B站、小红书、知乎）上广受好评的康奈尔笔记范例，都有这些共同特征：
+  </p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+    <div class="good"><h4>✅ 线索栏用"问题"</h4><p style="font-size:13px;color:var(--text2);">不是罗列关键词，而是写成<strong>能被提问的形式</strong>。复习时遮住右边，看问题回忆答案。</p></div>
+    <div class="good"><h4>✅ 笔记栏有层次</h4><p style="font-size:13px;color:var(--text2);">用缩进、符号（▸/•/→）、编号来<strong>体现知识结构</strong>，不是大段抄写。</p></div>
+    <div class="good"><h4>✅ 总结栏用自己的话</h4><p style="font-size:13px;color:var(--text2);">不抄原文，而是<strong>用自己的理解</strong>写出一两句话。这是检验"真懂"的关键。</p></div>
+    <div class="good"><h4>✅ 颜色克制</h4><p style="font-size:13px;color:var(--text2);">2-3种颜色够用：黑色正文 + 蓝色重点 + 红色易错。颜色太多反而分散注意力。</p></div>
+  </div>
+</div>
+
+<!-- ===== 范例对比：入门→进阶 ===== -->
+<div class="section">
+  <h2>🏆 三个级别的范例对比</h2>
+  <p style="color:var(--text2);margin-bottom:12px;">从"刚开始学"到"熟练掌握"，看看差距在哪里——以《春》为例：</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'lvl1')"><span class="level-badge lvl-beginner">入门级</span> 刚开始练习</button>
+    <button class="tab-btn" onclick="switchTab(this,'lvl2')"><span class="level-badge lvl-intermediate">进阶级</span> 掌握了方法</button>
+    <button class="tab-btn" onclick="switchTab(this,'lvl3')"><span class="level-badge lvl-advanced">学霸级</span> 融会贯通</button>
+  </div>
+
+  <!-- Level 1: Beginner -->
+  <div class="tab-panel active" id="lvl1">
+    <div class="stars">⭐⭐</div>
+    <p style="font-size:13px;color:var(--text2);margin:6px 0;">典型特征：笔记栏抄得太多，线索栏没有转化成问题，总结栏像标题</p>
+    <div class="note-demo" style="height:380px">
+      <div class="cue-col">
+        <div class="q">❓ 春</div>
+        <div class="q">❓ 春花图</div>
+        <div class="q">❓ 春风图</div>
+      </div>
+      <div class="note-col">
+        <div class="li"><span class="b">▸</span> 朱自清的《春》是一篇写景散文</div>
+        <div class="li"><span class="b">▸</span> 盼望着，盼望着，东风来了，春天的脚步近了</div>
+        <div class="li"><span class="b">▸</span> 一切都像刚睡醒的样子，欣欣然张开了眼。山朗润起来了，水涨起来了，太阳的脸红起来了</div>
+        <div class="li"><span class="b">▸</span> 桃树、杏树、梨树，你不让我，我不让你，都开满了花赶趟儿</div>
+        <div class="li"><span class="b">▸</span> 红的像火，粉的像霞，白的像雪</div>
+        <div class="li"><span class="b">▸</span> 吹面不寒杨柳风，不错的，像母亲的手抚摸着你</div>
+      </div>
+      <div class="sum-col">
+        <strong>💡 总结：</strong>这篇课文写了春天的景色
+      </div>
+    </div>
+    <div class="bad" style="margin-top:8px;">
+      <h4>⚠️ 问题出在哪？</h4>
+      <p style="font-size:13px;">① 线索栏只写了标题，没有变成问题 → 复习时不知道怎么考自己<br>
+      ② 笔记栏大量抄原文 → 没有提炼和归纳<br>
+      ③ 总结栏太空泛 → 没有真正理解课文</p>
+    </div>
+  </div>
+
+  <!-- Level 2: Intermediate -->
+  <div class="tab-panel" id="lvl2">
+    <div class="stars">⭐⭐⭐⭐</div>
+    <p style="font-size:13px;color:var(--text2);margin:6px 0;">典型特征：线索栏是问题形式，笔记栏有归纳，总结栏有理解</p>
+    <div class="note-demo" style="height:380px">
+      <div class="cue-col">
+        <div class="q">❓ 文章结构？</div>
+        <div class="q">❓ 写了春天的哪些景物/画面？</div>
+        <div class="q">❓ 主要的修辞手法？</div>
+        <div class="q">❓ 结尾三个比喻的含义？</div>
+        <div class="q">❓ 语言有什么特点？</div>
+      </div>
+      <div class="note-col">
+        <div class="li"><span class="b">▸</span> <strong>结构：</strong>盼春(1)→绘春(2-7)→赞春(8-10)</div>
+        <div class="li"><span class="b">▸</span> <strong>五幅画面：</strong>春草图、春花图、春风图、春雨图、迎春图</div>
+        <div class="li"><span class="b">▸</span> <strong>比喻：</strong>像牛毛/花针/细丝(春雨三喻)；<strong>拟人：</strong>"你不让我"</div>
+        <div class="li"><span class="b">▸</span> <strong>三喻递进：</strong>娃娃(新)→小姑娘(美)→青年(力)=生命成长</div>
+        <div class="li"><span class="b">▸</span> <strong>五感：</strong>视觉(颜色)、触觉(风抚摸)、嗅觉(泥土)、听觉(鸟)</div>
+      </div>
+      <div class="sum-col">
+        <strong>💡 总结：</strong>《春》用盼春-绘春-赞春的结构，通过五幅画面和丰富的比喻拟人，把春天写得充满生命力。结尾三个比喻层层递进——春天像新生的娃娃、美丽的姑娘、有力的青年。
+      </div>
+    </div>
+    <div class="good" style="margin-top:8px;">
+      <h4>✅ 进步在哪？</h4>
+      <p style="font-size:13px;">① 线索栏全是问题 → 复习时可以遮住右边考自己<br>
+      ② 笔记栏用缩进和符号组织 → 一眼看清结构<br>
+      ③ 总结栏用自己的话表达 → 说明真正理解了</p>
+    </div>
+  </div>
+
+  <!-- Level 3: Advanced -->
+  <div class="tab-panel" id="lvl3">
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <p style="font-size:13px;color:var(--text2);margin:6px 0;">典型特征：有跨课联系、有个人反思、有图形辅助</p>
+    <div class="note-demo" style="height:400px">
+      <div class="cue-col">
+        <div class="q">❓ 结构和画面？</div>
+        <div class="q">❓ 修辞技巧？各举一例</div>
+        <div class="q">❓ 与其他写春文章对比？</div>
+        <div class="q">❓ 如果我来写春天，会借用什么手法？</div>
+      </div>
+      <div class="note-col">
+        <div class="li"><span class="b">▸</span> <strong>结构：</strong>盼→绘(5幅：草/花/风/雨/人)→赞(娃娃/姑娘/青年)</div>
+        <div class="li"><span class="b">▸</span> <strong>最佳比喻：</strong>春雨"像牛毛、花针、细丝"→从粗到细，视觉递进</div>
+        <div class="li"><span class="b">▸</span> <strong>最佳拟人：</strong>"桃树杏树梨树，你不让我，我不让你"→花竞相开放</div>
+        <div class="li"><span class="b">▸</span> <strong>对比：</strong>老舍《济南的冬天》也用五感，但写法更口语化</div>
+        <div class="li"><span class="b">▸</span> <strong>可迁移：</strong>多感官描写法→可用来写任何景物</div>
+        <div class="li"><span class="b">▸</span> <strong>个人运用：</strong>写校园秋天时可以用"视觉+嗅觉+触觉"组合</div>
+      </div>
+      <div class="sum-col">
+        <strong>💡 总结：</strong>《春》的核心写作技法是<strong>多感官描写+比喻拟人+总-分-总结构</strong>。这些技法完全可以迁移到自己的写作中。与《济南的冬天》比较：朱自清偏书面化、华丽；老舍偏口语化、亲切——两种风格都值得学习。
+      </div>
+    </div>
+    <div class="good" style="margin-top:8px;">
+      <h4>🏆 学霸级的标志</h4>
+      <p style="font-size:13px;">① 跨课文联系（和《济南的冬天》对比）→ 知识网络化<br>
+      ② 可迁移技巧的提炼 → 学以致用<br>
+      ③ 个人的写作启发 → 深度思考</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 不同学科范例 ===== -->
+<div class="section">
+  <h2>📐 不同学科的范例</h2>
+
+  <h3>📚 语文 · 文言文《狼》</h3>
+  <div class="note-demo" style="height:360px">
+    <div class="cue-col">
+      <div class="q">❓ 故事分几步？</div>
+      <div class="q">❓ 狼的狡猾表现在哪？</div>
+      <div class="q">❓ 屠户心理怎么变化？</div>
+      <div class="q">❓ 寓意？</div>
+      <div class="q">❓ 重点实词？</div>
+    </div>
+    <div class="note-col">
+      <div class="li"><span class="b">▸</span> <strong>情节链：</strong>遇狼→惧狼→御狼→杀狼→议狼</div>
+      <div class="li"><span class="b">▸</span> <strong>狼的计谋：</strong>一狼假寐(假装睡觉)→诱敌；一狼钻洞→攻后</div>
+      <div class="li"><span class="b">▸</span> <strong>屠户变化：</strong>恐惧→妥协投骨→警觉(奔倚柴堆)→果断暴起</div>
+      <div class="li"><span class="b">▸</span> <strong>道理：</strong>禽兽变诈几何哉？→ 狡诈敌不过智慧与勇气</div>
+      <div class="li"><span class="b">▸</span> <strong>实词：</strong>缀(紧跟)、驱(追赶)、眈眈(注视)、瞑(闭眼)、黠(狡猾)</div>
+    </div>
+    <div class="sum-col"><strong>💡 总结：</strong>《狼》通过屠户从恐惧到反击的心理变化，展现了"邪不压正"的主题。蒲松龄借狼讽刺了那些自以为聪明实则愚蠢的人。</div>
+  </div>
+
+  <h3>🔢 数学 · 一元一次方程</h3>
+  <div class="note-demo" style="height:340px">
+    <div class="cue-col">
+      <div class="q">❓ 什么叫一元一次方程？</div>
+      <div class="q">❓ 解方程分几步？</div>
+      <div class="q">❓ 移项要注意什么？</div>
+      <div class="q">❓ 列方程解应用题口诀？</div>
+      <div class="q">❓ 常见错误？</div>
+    </div>
+    <div class="note-col">
+      <div class="li"><span class="b">▸</span> <strong>定义：</strong>只含1个未知数、次数为1的整式方程：ax+b=0 (a≠0)</div>
+      <div class="li"><span class="b">▸</span> <strong>步骤：</strong>去分母→去括号→<span style="color:#D63031;">移项(变号!)</span>→合并→系数化1</div>
+      <div class="li"><span class="b">▸</span> <strong>易错：</strong>移项必须变号！从左边移到右边，符号反过来</div>
+      <div class="li"><span class="b">▸</span> <strong>口诀：</strong>设→找(等量关系)→列→解→验→答</div>
+      <div class="li"><span class="b">▸</span> <strong>例题：</strong>2x-3=7 → 2x=10 → x=5（移项：-3变+3）</div>
+    </div>
+    <div class="sum-col"><strong>💡 总结：</strong>解一元一次方程的核心是利用等式性质变形。最常犯的错误是移项忘记变号——从等号一边移到另一边，加减号必须反转！</div>
+  </div>
+
+  <h3>🌱 科学 · 光合作用</h3>
+  <div class="note-demo" style="height:340px">
+    <div class="cue-col">
+      <div class="q">❓ 光合作用是什么？</div>
+      <div class="q">❓ 条件/原料/产物？</div>
+      <div class="q">❓ 在哪里进行？</div>
+      <div class="q">❓ 为什么对地球重要？</div>
+      <div class="q">❓ 怎么验证？</div>
+    </div>
+    <div class="note-col">
+      <div class="li"><span class="b">▸</span> <strong>定义：</strong>绿色植物利用光能，把CO₂+H₂O→葡萄糖+O₂</div>
+      <div class="li"><span class="b">▸</span> <strong>四要素：</strong>条件(光+叶绿体) | 原料(CO₂+H₂O) | 产物(葡萄糖+O₂) | 场所(叶绿体)</div>
+      <div class="li"><span class="b">▸</span> <strong>公式：</strong>CO₂ + H₂O —<span style="color:#F0C000">光/叶绿体</span>→ C₆H₁₂O₆ + O₂↑</div>
+      <div class="li"><span class="b">▸</span> <strong>意义：</strong>①提供氧气 ②食物链基础 ③吸收CO₂</div>
+      <div class="li"><span class="b">▸</span> <strong>验证：</strong>碘液检测淀粉(变蓝)；金鱼藻冒气泡验氧气</div>
+    </div>
+    <div class="sum-col"><strong>💡 总结：</strong>光合作用=植物利用光能把CO₂和水变成养料和氧气的过程。四要素记忆法：条件+原料+产物+场所。记住"光→叶绿体→CO₂+H₂O→葡萄糖+O₂↑"这个流程。</div>
+  </div>
+
+  <h3>🔤 英语 · Unit 3 How do you get to school?</h3>
+  <div class="note-demo" style="height:320px">
+    <div class="cue-col">
+      <div class="q">❓ How to ask about transportation?</div>
+      <div class="q">❓ How to ask about time/distance?</div>
+      <div class="q">❓ by vs take 区别？</div>
+      <div class="q">❓ Key vocabulary?</div>
+    </div>
+    <div class="note-col">
+      <div class="li"><span class="b">▸</span> <strong>Q:</strong> How do you get to school? <strong>A:</strong> I take the bus / ride my bike / walk.</div>
+      <div class="li"><span class="b">▸</span> <strong>Q:</strong> How long does it take? <strong>A:</strong> It takes about 15 minutes.</div>
+      <div class="li"><span class="b">▸</span> <strong>Q:</strong> How far is it? <strong>A:</strong> It's about 2 kilometers.</div>
+      <div class="li"><span class="b">▸</span> <strong>by + transport:</strong> by bus/bike/car/train (介词短语)</div>
+      <div class="li"><span class="b">▸</span> <strong>take + the + transport:</strong> take the bus/subway (动词短语)</div>
+      <div class="li"><span class="b">▸</span> <strong>Vocab:</strong> ropeway(索道), cross(穿过), bridge(桥), village(村庄)</div>
+    </div>
+    <div class="sum-col"><strong>💡 Summary:</strong> Unit 3 focuses on three question patterns: How do you get to... (transportation), How long... (duration), How far... (distance). Remember: by+transport vs take+the+transport.</div>
+  </div>
+</div>
+
+<!-- ===== 常见错误与改进 ===== -->
+<div class="section">
+  <h2>🔧 常见错误与改进对照</h2>
+  <div class="comparison">
+    <div class="bad">
+      <h4>❌ 常见错误</h4>
+      <ul style="font-size:13px;padding-left:16px;">
+        <li>线索栏只写关键词，不写问题</li>
+        <li>笔记栏照抄课本/PPT全文</li>
+        <li>总结栏写"这节课很有趣"</li>
+        <li>用太多颜色（>4种）</li>
+        <li>记完就不再看了</li>
+        <li>每行都写满，没有留白</li>
+      </ul>
+    </div>
+    <div class="good">
+      <h4>✅ 正确做法</h4>
+      <ul style="font-size:13px;padding-left:16px;">
+        <li>线索栏写成可被提问的形式</li>
+        <li>笔记栏用关键词+缩写+符号</li>
+        <li>总结栏用自己的话概括核心</li>
+        <li>2-3种颜色：黑+蓝(重点)+红(易错)</li>
+        <li>当天复习线索栏，周末总复习</li>
+        <li>留白30%给后续补充</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 进阶技巧 ===== -->
+<div class="section">
+  <h2>🚀 康奈尔笔记进阶技巧（来自高赞分享）</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+    <div class="good">
+      <h4>📌 技巧1：问题递进法</h4>
+      <p style="font-size:13px;color:var(--text2);">线索栏的问题从"是什么"→"为什么"→"怎么用"递进。例：一元一次方程的定义(是什么)→为什么要移项变号(为什么)→这道应用题怎么列方程(怎么用)</p>
+    </div>
+    <div class="good">
+      <h4>📌 技巧2：颜色编码系统</h4>
+      <p style="font-size:13px;color:var(--text2);">建立个人颜色规则：<span style="color:#2D3436">黑色=正文</span> | <span style="color:#2D6ED0">蓝色=重点概念</span> | <span style="color:#D63031">红色=易错/考点</span> | <span style="color:#2D8A3E">绿色=个人思考</span>。全科目统一使用。</p>
+    </div>
+    <div class="good">
+      <h4>📌 技巧3：5分钟复习法</h4>
+      <p style="font-size:13px;color:var(--text2);">①遮住笔记栏 → ②看线索栏问题 → ③口头回答 → ④对照笔记栏检查 → ⑤标记答不出的。每天5分钟，比考前突击有效10倍。</p>
+    </div>
+    <div class="good">
+      <h4>📌 技巧4：跨课联系标注</h4>
+      <p style="font-size:13px;color:var(--text2);">在总结栏旁边标上"🔗 见XX课笔记"，把相关知识点串起来。例：学《春》时标注"🔗 对比《济南的冬天》的五感写法"。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 推荐视频资源 ===== -->
+<div class="section">
+  <h2>🎬 网上高赞的视频讲解</h2>
+  <p style="color:var(--text2);margin-bottom:10px;">以下是在B站上播放量高、评论反馈好的康奈尔笔记教学视频：</p>
+  
+  <div class="video-card" onclick="window.open('https://search.bilibili.com/all?keyword=三种高效笔记方法','_blank')" style="cursor:pointer">
+    <div class="play-btn">▶</div>
+    <div>
+      <div class="vtitle">建议大家都来看看这三种高效笔记方法！！好用哭了~~</div>
+      <div class="vmeta">22.5万播放 · B站搜索</div>
+    </div>
+  </div>
+  
+  <div class="video-card" onclick="window.open('https://search.bilibili.com/all?keyword=学而思+康奈尔笔记法','_blank')" style="cursor:pointer">
+    <div class="play-btn">▶</div>
+    <div>
+      <div class="vtitle">【如何记笔记】实用！高效！老师最推荐的康奈尔笔记法</div>
+      <div class="vmeta">6283播放 · 学而思培优出品 · B站搜索</div>
+    </div>
+  </div>
+
+  <div class="video-card" onclick="window.open('https://search.bilibili.com/all?keyword=初中笔记翻翻看+康奈尔','_blank')" style="cursor:pointer">
+    <div class="play-btn">▶</div>
+    <div>
+      <div class="vtitle">初中笔记翻翻看 | 英语康奈尔笔记本 | 数学错题本</div>
+      <div class="vmeta">6182播放 · 真实初中生笔记展示 · B站搜索</div>
+    </div>
+  </div>
+
+  <div class="video-card" onclick="window.open('https://search.bilibili.com/all?keyword=TEENS+黄金三分格+康奈尔','_blank')" style="cursor:pointer">
+    <div class="play-btn">▶</div>
+    <div>
+      <div class="vtitle">TEENS学习工具箱 | 黄金三分格——康奈尔笔记法</div>
+      <div class="vmeta">2153播放 · 21世纪英文报出品 · B站搜索</div>
+    </div>
+  </div>
+
+  <div class="video-card" onclick="window.open('https://search.bilibili.com/all?keyword=用对康奈尔笔记+初中三年+班级前三','_blank')" style="cursor:pointer">
+    <div class="play-btn">▶</div>
+    <div>
+      <div class="vtitle">用对康奈尔笔记，初中三年稳坐班级前三！</div>
+      <div class="vmeta">1219播放 · B站搜索</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 自查清单 ===== -->
+<div class="section">
+  <h2>✅ 康奈尔笔记自查清单</h2>
+  <p style="color:var(--text2);margin-bottom:10px;">做完笔记后，用这个清单检查质量：</p>
+  <ul class="checklist">
+    <li><strong>线索栏：</strong>每个条目都是完整的问句吗？遮住右边能考自己吗？</li>
+    <li><strong>笔记栏：</strong>是用自己的话归纳的吗？有没有用符号/缩进体现结构？</li>
+    <li><strong>总结栏：</strong>不看上面能用自己的话说出来吗？说到点子上了吗？</li>
+    <li><strong>整体：</strong>颜色≤3种吗？留了空白吗？和以前的笔记有联系吗？</li>
+    <li><strong>复习：</strong>当天复习了吗？答不出的标记了吗？周末总复习了吗？</li>
+  </ul>
+</div>
+
+<div style="text-align:center;padding:24px;color:var(--text2);font-size:13px;">
+  📝 康奈尔笔记法范例参考集 · 2026年7月整理 · 持续更新
+</div>
+
+</div>
+
+<script>
+function switchTab(btn, panelId) {
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.closest('.section').querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+}
+</script>
+</body>
+</html>
